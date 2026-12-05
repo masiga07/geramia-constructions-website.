@@ -1,0 +1,671 @@
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================
+   GERAMIA BRAND TOKENS
+========================================= */
+
+:root {
+  --background: #071426;
+  --foreground: #eaf4ff;
+  --card: #0d2038;
+  --card-foreground: #eaf4ff;
+  --popover: #0d2038;
+  --popover-foreground: #eaf4ff;
+  --primary: #8bc9f5;
+  --primary-foreground: #071426;
+  --secondary: #142b45;
+  --secondary-foreground: #eaf4ff;
+  --muted: #19334f;
+  --muted-foreground: #9bb4ca;
+  --accent: #f4d35e;
+  --accent-foreground: #071426;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(139, 201, 245, 0.18);
+  --input: rgba(139, 201, 245, 0.14);
+  --ring: #8bc9f5;
+  --radius: 0.75rem;
+
+  --geramia-navy: #071426;
+  --geramia-navy-light: #0d2038;
+  --geramia-blue: #8bc9f5;
+  --geramia-blue-bright: #b8e2ff;
+  --geramia-lemon: #f4d35e;
+  --geramia-white: #eaf4ff;
+}
+
+.dark {
+  --background: #071426;
+  --foreground: #eaf4ff;
+  --card: #0d2038;
+  --card-foreground: #eaf4ff;
+  --popover: #0d2038;
+  --popover-foreground: #eaf4ff;
+  --primary: #8bc9f5;
+  --primary-foreground: #071426;
+  --secondary: #142b45;
+  --secondary-foreground: #eaf4ff;
+  --muted: #19334f;
+  --muted-foreground: #9bb4ca;
+  --accent: #f4d35e;
+  --accent-foreground: #071426;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(139, 201, 245, 0.18);
+  --input: rgba(139, 201, 245, 0.14);
+  --ring: #8bc9f5;
+}
+
+/* =========================================
+   TAILWIND THEME
+========================================= */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Geramia brand colours */
+  --color-navy: #071426;
+  --color-navy-light: #0d2038;
+  --color-lemon: #f0e34d;
+  --color-lemon-bright: #fbf36f;
+  --color-lemon-deep: #c9bb25;
+  --color-glacier: #8bc9f5;
+  --color-glacier-bright: #b8e2ff;
+  --color-glacier-soft: #d8efff;
+  --color-geramia-white: #eaf4ff;
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono-family);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+/* =========================================
+   GERAMIA GLOBAL PAGE CONTAINER
+========================================= */
+
+@layer components {
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+}
+
+/* =========================================
+   BASE STYLES
+========================================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--geramia-navy);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-body), Arial, sans-serif;
+  }
+
+  button,
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(244, 211, 94, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* =========================================
+   GLASS COMPONENTS
+========================================= */
+
+@layer components {
+  .glass-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(17, 43, 68, 0.88),
+        rgba(7, 20, 38, 0.92)
+      ) padding-box,
+      linear-gradient(
+        135deg,
+        rgba(184, 226, 255, 0.55),
+        rgba(139, 201, 245, 0.12) 45%,
+        rgba(244, 211, 94, 0.3)
+      ) border-box;
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms ease,
+      border-color 300ms ease,
+      background 300ms ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 18px 48px rgba(0, 0, 0, 0.32),
+      0 0 24px rgba(139, 201, 245, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-panel {
+    border: 1px solid rgba(184, 226, 255, 0.16);
+    background: rgba(13, 32, 56, 0.58);
+    box-shadow:
+      0 12px 36px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-border {
+    border: 1px solid rgba(139, 201, 245, 0.22);
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      110deg,
+      #ffffff 0%,
+      #b8e2ff 45%,
+      #f4d35e 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgba(139, 201, 245, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 201, 245, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .blueprint-grid-small {
+    background-image:
+      linear-gradient(rgba(139, 201, 245, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 201, 245, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes geramia-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes geramia-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out both;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+@utility animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@utility animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@utility animate-scan-line {
+  animation: scan-line 8s linear infinite;
+}
+
+@utility animate-geramia-marquee {
+  animation: geramia-marquee 7s ease-in-out infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+/* =========================================
+   SERVICES MARQUEE
+========================================= */
+
+.animate-marquee {
+  animation: geramia-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  animation: geramia-marquee 64s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: geramia-marquee-reverse 48s linear infinite;
+  will-change: transform;
+}
+
+/* =========================================
+   BRAND GLASS LOGO PLAQUE
+========================================= */
+
+.brand-glass-plaque {
+  isolation: isolate;
+  background: linear-gradient(
+    125deg,
+    #9c831e 0%,
+    #fff2a0 18%,
+    #c9bb25 38%,
+    #fff7b0 57%,
+    #8f781a 78%,
+    #f0e34d 100%
+  );
+  clip-path: polygon(
+    0 17%,
+    7% 3%,
+    90% 0,
+    100% 15%,
+    98% 83%,
+    91% 100%,
+    8% 97%,
+    0 80%
+  );
+}
+
+.brand-glass-inner {
+  min-height: 68px;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(13, 32, 56, 0.96),
+      rgba(7, 20, 38, 0.88)
+    ),
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(139, 201, 245, 0.22),
+      transparent 55%
+    );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  clip-path: polygon(
+    0 17%,
+    7% 3%,
+    90% 0,
+    100% 15%,
+    98% 83%,
+    91% 100%,
+    8% 97%,
+    0 80%
+  );
+}
+
+@media (max-width: 640px) {
+  .brand-glass-inner {
+    min-height: 58px;
+  }
+}
+
+/* =========================================
+   SIGNATURE ARCHITECTURAL GLASS
+========================================= */
+
+.geramia-glass-frame {
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: 30px 14px 30px 14px;
+  background:
+    linear-gradient(#071426, #071426) padding-box,
+    linear-gradient(
+      125deg,
+      #9c831e 0%,
+      #fff2a0 18%,
+      #c9bb25 38%,
+      #fff7b0 57%,
+      #8f781a 78%,
+      #f0e34d 100%
+    ) border-box;
+}
+
+.geramia-glass-surface {
+  border-radius: 28px 12px 28px 12px;
+  background: linear-gradient(
+    125deg,
+    rgba(13, 32, 56, 0.96),
+    rgba(7, 20, 38, 0.91) 55%,
+    rgba(9, 27, 47, 0.96)
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(139, 201, 245, 0.08);
+}
+
+@media (max-width: 640px) {
+  .geramia-glass-frame {
+    border-radius: 24px 12px 24px 12px;
+  }
+
+  .geramia-glass-surface {
+    border-radius: 22px 10px 22px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geramia-glass-frame,
+  .geramia-glass-surface {
+    scroll-behavior: auto;
+  }
+}
+
+/* =========================================
+   HOMEPAGE MOTTO — METALLIC TYPOGRAPHY
+========================================= */
+
+/* Upper line: silver */
+.motto-trust-font {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+.motto-trust-word {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eef2f7 38%,
+    #b8c2cf 52%,
+    #ffffff 82%,
+    #cfd6e0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* Lower line: larger metallic gold */
+.motto-quality-font {
+  display: block;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.motto-quality-word {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #fff2b2 0%,
+    #f5cc5b 32%,
+    #b88218 52%,
+    #fae084 78%,
+    #c99324 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+/* Keep the motto fitting on narrow screens */
+@media (max-width: 640px) {
+  .motto-trust-font {
+    font-size: clamp(1.65rem, 7vw, 2.5rem);
+    letter-spacing: 0.035em;
+  }
+
+  .motto-quality-font {
+    font-size: clamp(1.9rem, 8vw, 2.9rem);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY AND INTERACTION
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--geramia-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   GERAMIA PROJECT IMAGE ANIMATIONS
+   Subtle alternating zoom effect
+========================================= */
+
+@keyframes project-image-zoom-in {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes project-image-zoom-out {
+  0%, 100% {
+    transform: scale(1.06);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+/* Keep image movement within its container */
+.project-image-animated {
+  overflow: hidden;
+}
+
+.project-image-animated img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* First image */
+.project-image-animated:nth-child(odd) img {
+  animation: project-image-zoom-in 8s ease-in-out infinite;
+}
+
+/* Second image */
+.project-image-animated:nth-child(even) img {
+  animation: project-image-zoom-out 8s ease-in-out infinite;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .project-image-animated img {
+    animation: none !important;
+    transform: none !important;
+  }
+}

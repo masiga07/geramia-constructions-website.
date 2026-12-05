@@ -1,0 +1,1 @@
+ALTER TABLE `contact_enquiries` ADD `phoneNumber` varchar(30);

@@ -209,12 +209,20 @@ export function Footer() {
           </div>
         </Reveal>
 
-        {/* Copyright */}
+        {/* Copyright and developer attribution */}
         <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-8 text-center sm:flex-row sm:text-left">
-          <p className="text-xs leading-6 text-glacier/50">
-            © {new Date().getFullYear()} {COMPANY.name} · KE · Company
-            Registration No. PVTEY1BV7EA
-          </p>
+          <div className="space-y-2">
+            <p className="text-xs leading-6 text-glacier/50">
+              © 2026 Geramia Constructions Ltd. All Rights Reserved.
+            </p>
+
+            <p className="text-xs leading-6 text-glacier/40">
+              Website designed & developed by{" "}
+              <span className="font-medium text-glacier/65">
+                Samuel Masiga.
+              </span>
+            </p>
+          </div>
 
           <a
             href="#top"

@@ -1,13 +1,13 @@
 
 import "dotenv/config";
 import express from "express";
-import path from "node:path";
 import cookieParser from "cookie-parser";
 import { createServer } from "http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { publicPlatformScript } from "./publicConfig";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
+import { getStorageRoot } from "../storage";
 import { serveStatic, setupVite } from "./vite";
 
 async function startServer() {
@@ -25,10 +25,10 @@ async function startServer() {
     res.json({ status: "ok" });
   });
 
-  // Serve uploaded project images from local storage
+  // Serve uploaded project images from the configured storage directory
   app.use(
     "/manus-storage",
-    express.static(path.resolve(process.cwd(), "uploads"), {
+    express.static(getStorageRoot(), {
       immutable: true,
       maxAge: "1y",
     }),

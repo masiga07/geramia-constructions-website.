@@ -3,7 +3,16 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const STORAGE_ROOT = path.resolve(process.cwd(), "uploads");
+/**
+ * Returns the directory used for uploaded and generated files.
+ * Defaults to the project's uploads folder.
+ * Production hosting can provide a persistent directory using STORAGE_DIR.
+ */
+export function getStorageRoot(): string {
+  return path.resolve(
+    process.env.STORAGE_DIR || path.join(process.cwd(), "uploads")
+  );
+}
 
 function normalizeKey(relKey: string): string {
   const key = relKey.replace(/\\/g, "/").replace(/^\/+/, "");
@@ -11,7 +20,9 @@ function normalizeKey(relKey: string): string {
 
   if (
     !key ||
-    segments.some((segment) => !segment || segment === "." || segment === "..")
+    segments.some(
+      (segment) => !segment || segment === "." || segment === ".."
+    )
   ) {
     throw new Error("Invalid storage file path.");
   }
@@ -23,15 +34,23 @@ function appendHashSuffix(relKey: string): string {
   const hash = randomUUID().replace(/-/g, "").slice(0, 8);
   const lastDot = relKey.lastIndexOf(".");
 
-  if (lastDot === -1) return `${relKey}_${hash}`;
+  if (lastDot === -1) {
+    return `${relKey}_${hash}`;
+  }
 
   return `${relKey.slice(0, lastDot)}_${hash}${relKey.slice(lastDot)}`;
 }
 
 function getFilePath(key: string): string {
-  const filePath = path.resolve(STORAGE_ROOT, key);
+  const storageRoot = getStorageRoot();
+  const filePath = path.resolve(storageRoot, key);
+  const relativePath = path.relative(storageRoot, filePath);
 
-  if (!filePath.startsWith(`${STORAGE_ROOT}${path.sep}`)) {
+  if (
+    !relativePath ||
+    relativePath.startsWith("..") ||
+    path.isAbsolute(relativePath)
+  ) {
     throw new Error("Invalid storage file path.");
   }
 

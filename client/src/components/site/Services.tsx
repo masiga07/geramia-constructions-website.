@@ -41,7 +41,7 @@ export function Services() {
                   <h3 className="mt-8 font-display text-[1.45rem] font-semibold leading-tight tracking-tight text-glacier-soft transition-colors duration-300 group-hover:text-lemon sm:text-[1.6rem]">
                     {service.title}
                   </h3>
-                  <p className="mt-3 text-[0.86rem] leading-relaxed text-glacier/60">
+                  <p className="mt-3 text-[0.86rem] leading-relaxed text-[#DCE4EE]/90">
                     {service.body}
                   </p>
                 </div>
@@ -62,7 +62,7 @@ export function Services() {
         </div>
 
         <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-md text-sm leading-relaxed text-glacier/50">
+          <p className="max-w-md text-sm leading-relaxed text-[#DCE4EE]/85">
             Planning a construction project? Get in touch with our team to discuss your
             requirements and explore the right solution for your project.
           </p>

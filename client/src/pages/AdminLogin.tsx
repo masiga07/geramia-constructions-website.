@@ -52,11 +52,11 @@ export default function AdminLogin() {
             GERAMIA
           </h1>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-slate-300">
             CONSTRUCTIONS LTD
           </p>
 
-          <p className="mt-5 text-slate-300">
+          <p className="mt-5 text-slate-200">
             Administrator Portal
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function AdminLogin() {
               Welcome back
             </h2>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#DCE4EE]">
               Sign in to manage your company website.
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function AdminLogin() {
                 autoComplete="username"
                 required
                 disabled={isSubmitting}
-                className="h-11 border-slate-700 bg-slate-950 text-white placeholder:text-slate-500"
+                className="h-11 border-slate-700 bg-slate-950 text-white placeholder:text-slate-400"
               />
             </div>
 
@@ -104,7 +104,7 @@ export default function AdminLogin() {
                   autoComplete="current-password"
                   required
                   disabled={isSubmitting}
-                  className="h-11 border-slate-700 bg-slate-950 pr-11 text-white placeholder:text-slate-500"
+                  className="h-11 border-slate-700 bg-slate-950 pr-11 text-white placeholder:text-slate-400"
                 />
 
                 <button
@@ -139,13 +139,26 @@ export default function AdminLogin() {
           </form>
         </div>
 
-        <p className="mt-6 text-center text-xs text-slate-500">
+        <p className="mt-6 text-center text-xs text-slate-300">
           Authorized personnel only. Protected administrator access.
         </p>
 
-        <p className="mt-3 text-center text-xs text-slate-600">
+        <p className="mt-3 text-center text-xs text-slate-300">
           Built on Trust, Driven by Quality.
         </p>
+
+        <footer className="mt-8 border-t border-white/10 pt-6 text-center">
+          <p className="text-xs leading-6 text-[#DCE4EE]/70">
+            © 2026 Geramia Constructions Ltd. All Rights Reserved.
+          </p>
+
+          <p className="mt-1 text-xs leading-6 text-[#DCE4EE]/70">
+            Website designed &amp; developed by{" "}
+            <span className="font-semibold text-[#DCE4EE]">
+              Samuel Masiga.
+            </span>
+          </p>
+        </footer>
       </div>
     </main>
   );

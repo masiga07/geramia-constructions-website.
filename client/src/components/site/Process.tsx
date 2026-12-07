@@ -50,7 +50,7 @@ export function Process() {
                       {step.title}
                     </h3>
 
-                    <p className="mt-3 max-w-lg text-sm leading-relaxed text-glacier/60">
+                    <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#DCE4EE]/90">
                       {step.body}
                     </p>
 
@@ -66,7 +66,7 @@ export function Process() {
           delay={0.2}
           className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-glacier/12 pt-8"
         >
-          <p className="max-w-lg text-sm leading-relaxed text-glacier/55">
+          <p className="max-w-lg text-sm leading-relaxed text-[#DCE4EE]/85">
             Have a project in mind? Let's discuss your requirements and
             establish the right way forward.
           </p>

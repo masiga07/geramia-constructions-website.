@@ -8,7 +8,6 @@ export function About() {
   return (
     <section id="practice" className="relative overflow-hidden bg-navy py-24 sm:py-32">
       <div className="pointer-events-none absolute inset-0 blueprint-grid-fine opacity-40" />
-
       <div className="container relative">
         <SectionHeading
           index="01"
@@ -66,7 +65,7 @@ export function About() {
                       <h3 className="font-display text-xl font-semibold tracking-tight text-glacier-soft transition-colors duration-300 group-hover:text-lemon sm:text-2xl">
                         {value.title}
                       </h3>
-                      <p className="mt-2 max-w-md text-sm leading-relaxed text-glacier/60">
+                      <p className="mt-2 max-w-md text-sm leading-relaxed text-[#DCE4EE]/90">
                         {value.body}
                       </p>
                     </div>

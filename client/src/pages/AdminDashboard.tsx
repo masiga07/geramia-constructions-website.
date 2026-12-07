@@ -1328,12 +1328,26 @@ export default function AdminDashboard() {
           </section>
         )}
 
-        <div className="mt-10 flex items-center gap-2 text-xs text-muted-foreground">
-          <LayoutDashboard className="h-4 w-4" />
-          <span>
-            Geramia Construction Ltd · Built on Trust, Driven by Quality.
-          </span>
-        </div>
+        <footer className="mt-12 border-t border-white/10 pt-6">
+  <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+    <div className="space-y-1">
+      <p className="text-xs leading-6 text-[#DCE4EE]/70">
+        © 2026 Geramia Constructions Ltd. All Rights Reserved.
+      </p>
+
+      <p className="text-xs leading-6 text-[#DCE4EE]/70">
+        Website designed &amp; developed by{" "}
+        <span className="font-semibold text-[#DCE4EE]">
+          Samuel Masiga.
+        </span>
+      </p>
+    </div>
+
+    <p className="text-xs font-medium text-amber-400">
+      Built on Trust, Driven by Quality.
+    </p>
+  </div>
+</footer>
       </main>
     </div>
   );

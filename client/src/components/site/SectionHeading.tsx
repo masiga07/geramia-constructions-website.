@@ -54,7 +54,7 @@ export function SectionHeading({
         </h2>
 
         {description ? (
-          <div className="text-sm leading-relaxed text-glacier/65 lg:col-span-4">{description}</div>
+          <div className="text-sm leading-relaxed text-[#DCE4EE]/90 lg:col-span-4">{description}</div>
         ) : null}
       </div>
     </div>

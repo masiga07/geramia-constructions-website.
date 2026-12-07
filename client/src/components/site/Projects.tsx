@@ -173,7 +173,7 @@ function ProjectCard({
 
         {/* Project description */}
         <div className="mt-5 flex min-h-[7rem] flex-1 items-start justify-between gap-6 px-1">
-          <p className="max-w-lg text-[0.84rem] leading-relaxed text-glacier/60 transition-colors duration-300 group-hover:text-glacier-soft">
+          <p className="max-w-lg text-[0.84rem] leading-relaxed text-[#DCE4EE]/90 transition-colors duration-300 group-hover:text-glacier-soft">
             {project.scope}
           </p>
 

@@ -213,6 +213,7 @@ export const PROCESS = [
   },
 ] as const;
 
+
 export const TESTIMONIALS = [
   {
     quote:
@@ -234,6 +235,13 @@ export const TESTIMONIALS = [
     name: "John Wanjau",
     role: "Owner, Garden Estate, Nairobi",
     initials: "JW",
+  },
+  {
+    quote:
+      "Partnering with Geramia Constructions Ltd on our joint three-bedroom residential project in Mukurwe-ini was the best decision we made as brothers. From the foundations to the final finishes, their transparent and skilled team delivered workmanship that went well beyond our expectations. Most importantly, they completed and delivered the project on schedule. We highly recommend Geramia Constructions Ltd to anyone looking to have a construction project completed.",
+    name: "Benjamin Mwangi",
+    role: "Co-Client – Three-Bedroom Residential Project, Mukurwe-ini",
+    initials: "BM",
   },
 ] as const;
 

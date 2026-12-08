@@ -238,7 +238,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Partnering with Geramia Constructions Ltd on our joint three-bedroom residential project in Mukurwe-ini was the best decision we made as brothers. From the foundations to the final finishes, their transparent and skilled team delivered workmanship that went well beyond our expectations. Most importantly, they completed and delivered the project on schedule. We highly recommend Geramia Constructions Ltd to anyone looking to have a construction project completed.",
+     "Choosing Geramia Constructions Ltd for our residential projects in Mukurwe-ini was a great decision. Their team demonstrated professionalism, transparency and excellent workmanship throughout the construction process. They delivered quality results that met our expectations, and we highly recommend their services to anyone looking for reliable construction solutions.", 
     name: "Benjamin Mwangi",
     role: "Co-Client – Three-Bedroom Residential Project, Mukurwe-ini",
     initials: "BM",

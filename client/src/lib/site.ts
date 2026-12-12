@@ -5,7 +5,7 @@
  */
 
 export const IMAGES = {
-  hero: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-1.webp",
+  hero: "/images/eldoret-packhouse/afa-packhouse-02.webp",
   about: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-2.webp",
   residential: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-3.webp",
   commercial: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-4.webp",
@@ -15,10 +15,9 @@ export const IMAGES = {
   roadMarking1: "/images/geramia-road-marking-photos/geramia-road-marking-01.jpg",
   roadMarking2: "/images/geramia-road-marking-photos/geramia-road-marking-02.jpg",
   gardenEstate1: "/images/garden-estate-mansion/garden-estate-01.jpg",
-gardenEstate2: "/images/garden-estate-mansion/garden-estate-02.jpg",
-afaPackhouse1: "/images/eldoret-packhouse/afa-packhouse-01.png",
-afaPackhouse2: "/images/eldoret-packhouse/afa-packhouse-02.png",
-
+  gardenEstate2: "/images/garden-estate-mansion/garden-estate-02.jpg",
+  afaPackhouse1: "/images/eldoret-packhouse/afa-packhouse-01.webp",
+  afaPackhouse2: "/images/eldoret-packhouse/afa-packhouse-02.webp",
 } as const;
 
 export const NAV_LINKS = [
@@ -34,6 +33,7 @@ export const HERO_STATS = [
   { value: 8, suffix: " yrs", label: "On site since 2018" },
   { value: 120000, suffix: " m²", label: "Total project area" },
 ] as const;
+
 export const COMPANY = {
   name: "Geramia Construction Ltd",
   shortName: "Geramia",
@@ -45,7 +45,6 @@ export const COMPANY = {
   office: "Ebony Towers, Tom Mboya Street, Starehe District, Nairobi",
   hours: "Mon – Fri, 08:00 – 18:00",
 } as const;
-
 
 export const STATS = [
   { value: 32, suffix: "+", label: "Projects delivered", note: "Across our portfolio" },
@@ -125,13 +124,14 @@ export const SERVICES: Service[] = [
     body: "Construction of student dormitories, hostels and lecture halls, alongside other educational and institutional facilities.",
     tags: ["Dormitories", "Hostels", "Lecture Halls"],
   },
-  {  index: "06",
+  {
+    index: "06",
     title: "Road Marking",
     body: "Professional road marking for corporate premises, industrial facilities, airports, schools, churches and other public and private spaces.",
     tags: ["Road Markings", "Line Markings", "Pavement Markings"],
-    
   },
 ];
+
 export type Project = {
   slug: string;
   name: string;
@@ -155,21 +155,21 @@ export const PROJECTS: Project[] = [
     scope: "Construction of a four-bedroom residential mansionette.",
     metric: "4 bedrooms",
     image: IMAGES.gardenEstate1,
-secondaryImage: IMAGES.gardenEstate2,
+    secondaryImage: IMAGES.gardenEstate2,
     accent: "glacier",
   },
   {
-   slug: "eldoret-afa-packhouse",
-  name: "AFA Packhouse",
-  sector: "Industrial Construction",
-  location: "Eldoret Airport, Eldoret, Kenya",
-  year: "Ongoing",
-  scope:
-    "Construction of the AFA Packhouse, including a 300 m³ reinforced concrete underground water tank, waterproofing membrane installation and PVC waterbars.",
-  metric: "300 m³ Underground Water Tank",
-  image: IMAGES.afaPackhouse1,
-  secondaryImage: IMAGES.afaPackhouse2,
-  accent: "lemon",
+    slug: "eldoret-afa-packhouse",
+    name: "AFA Packhouse",
+    sector: "Industrial Construction",
+    location: "Eldoret Airport, Eldoret, Kenya",
+    year: "Ongoing",
+    scope:
+      "Construction of the AFA Packhouse, including a 300 m³ reinforced concrete underground water tank, waterproofing membrane installation and PVC waterbars.",
+    metric: "300 m³ Underground Water Tank",
+    image: IMAGES.afaPackhouse1,
+    secondaryImage: IMAGES.afaPackhouse2,
+    accent: "lemon",
   },
   {
     slug: "wajir-airport-road-marking",
@@ -213,7 +213,6 @@ export const PROCESS = [
   },
 ] as const;
 
-
 export const TESTIMONIALS = [
   {
     quote:
@@ -238,7 +237,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-     "Choosing Geramia Constructions Ltd for our residential projects in Mukurwe-ini was a great decision. Their team demonstrated professionalism, transparency and excellent workmanship throughout the construction process. They delivered quality results that met our expectations, and we highly recommend their services to anyone looking for reliable construction solutions.", 
+      "Choosing Geramia Constructions Ltd for our residential projects in Mukurwe-ini was a great decision. Their team demonstrated professionalism, transparency and excellent workmanship throughout the construction process. They delivered quality results that met our expectations, and we highly recommend their services to anyone looking for reliable construction solutions.",
     name: "Benjamin Mwangi",
     role: "Co-Client – Three-Bedroom Residential Project, Mukurwe-ini",
     initials: "BM",

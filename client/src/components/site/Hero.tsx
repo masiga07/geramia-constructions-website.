@@ -41,7 +41,7 @@ export function Hero() {
       >
         <img
           src={IMAGES.hero}
-          alt="Geramia Construction construction project"
+          alt="Geramia Constructions construction project"
           className="h-full w-full object-cover object-center"
           fetchPriority="high"
         />
@@ -79,7 +79,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
-              className="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 font-mono text-[0.62rem] uppercase tracking-[0.24em] text-glacier/75 sm:text-[0.68rem]"
+              className="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.20em] text-white/95 sm:text-xs"
             >
               <span className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
@@ -89,13 +89,13 @@ export function Hero() {
                 Main Contractor
               </span>
 
-              <span className="hidden h-px w-8 bg-glacier/30 sm:block" />
+              <span className="hidden h-px w-8 bg-glacier/50 sm:block" />
               <span>Est. {COMPANY.established}</span>
-              <span className="hidden h-px w-8 bg-glacier/30 sm:block" />
+              <span className="hidden h-px w-8 bg-glacier/50 sm:block" />
               <span>Nairobi, Kenya</span>
             </motion.div>
 
-            {/* Matching architectural glass motto plaque */}
+            {/* Narrower, more transparent blue glass motto plaque */}
             <motion.div
               initial={{ opacity: 0, y: 35, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -105,11 +105,11 @@ export function Hero() {
                   ? undefined
                   : { y: -4, transition: { duration: 0.4, ease: EASE } }
               }
-              className="geramia-glass-frame group relative mx-auto w-full p-[2px] shadow-[0_24px_90px_rgba(0,0,0,0.48)]"
+              className="geramia-glass-frame group relative mx-auto w-full max-w-4xl p-[2px] shadow-[0_24px_90px_rgba(0,0,0,0.38)]"
             >
-              <div className="geramia-glass-surface relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-11">
-                {/* Inner glass atmosphere */}
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(139,201,245,0.17),transparent_48%),radial-gradient(ellipse_at_bottom_right,rgba(240,227,77,0.12),transparent_48%)]" />
+              <div className="geramia-glass-surface relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+                {/* Subtle transparent blue glass atmosphere */}
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(139,201,245,0.10),transparent_48%),radial-gradient(ellipse_at_bottom_right,rgba(139,201,245,0.06),transparent_48%)]" />
 
                 {/* Soft glass reflection */}
                 {!reduceMotion && (
@@ -125,51 +125,49 @@ export function Hero() {
                   />
                 )}
 
-                {/* Top metallic highlight */}
-                <div className="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-[#fff4a8] to-transparent opacity-90" />
+                {/* Subtle white-blue glass highlight */}
+                <div className="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-white/65 to-transparent opacity-80" />
 
-                {/* Top decorative accent */}
+                {/* Top decorative blue accent */}
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: "76px" }}
                   transition={{ duration: 1, delay: 1, ease: EASE }}
-                  className="relative mx-auto mb-7 h-[2px] bg-lemon shadow-[0_0_18px_rgba(240,227,77,0.6)]"
+                  className="relative mx-auto mb-6 h-[2px] bg-glacier shadow-[0_0_18px_rgba(139,201,245,0.45)] sm:mb-7"
                 />
 
-                {/* Motto */}
                 <div className="relative z-10 text-center">
-                  <h1>
-                    <span className="motto-trust-font block whitespace-nowrap">
+                  <h1 className="font-display text-[clamp(2rem,6.5vw,5.7rem)] font-semibold uppercase leading-[1.08] tracking-[-0.045em]">
+                    <span className="block whitespace-nowrap">
                       <SplitWords
                         text="Built on Trust."
                         delay={0.55}
                         immediate
-                        wordClassName="motto-trust-word"
                       />
                     </span>
 
-                    <span className="motto-quality-font mt-3 block whitespace-nowrap">
+                    <span className="mt-3 block whitespace-nowrap text-lemon">
                       <SplitWords
                         text="Driven by Quality."
                         delay={0.8}
                         immediate
-                        wordClassName="motto-quality-word"
+                        className="text-lemon"
                       />
                     </span>
                   </h1>
                 </div>
 
-                {/* Bottom decorative accent */}
+                {/* Bottom decorative blue accent */}
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: "76px" }}
                   transition={{ duration: 1, delay: 1.15, ease: EASE }}
-                  className="relative mx-auto mt-7 h-[2px] bg-glacier/70 shadow-[0_0_14px_rgba(139,201,245,0.35)]"
+                  className="relative mx-auto mt-6 h-[2px] bg-glacier/70 shadow-[0_0_14px_rgba(139,201,245,0.35)] sm:mt-7"
                 />
 
-                {/* Matching architectural corner detailing */}
-                <div className="pointer-events-none absolute left-0 top-0 h-12 w-12 rounded-tl-[28px] border-l border-t border-lemon/65" />
-                <div className="pointer-events-none absolute bottom-0 right-0 h-12 w-12 rounded-br-[28px] border-b border-r border-glacier/65" />
+                {/* Architectural corner detailing */}
+                <div className="pointer-events-none absolute left-0 top-0 h-12 w-12 rounded-tl-[28px] border-l border-t border-glacier/45" />
+                <div className="pointer-events-none absolute bottom-0 right-0 h-12 w-12 rounded-br-[28px] border-b border-r border-glacier/55" />
               </div>
             </motion.div>
 
@@ -178,11 +176,11 @@ export function Hero() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 1.05, ease: EASE }}
-              className="mx-auto mt-9 max-w-3xl text-center text-sm leading-[1.9] text-glacier/80 sm:mt-10 sm:text-base"
+              className="mx-auto mt-9 max-w-3xl text-center text-sm leading-[1.9] text-white/95 sm:mt-10 sm:text-base"
             >
-              Geramia Construction Ltd delivers quality residential,
+              Geramia Constructions Ltd delivers quality residential,
               commercial, industrial and institutional construction,
-              alongside specialised road and marking solutions. From
+              alongside specialised road marking solutions. From
               modern homes and mansions to warehouses, cold rooms and
               educational facilities, we build with quality, reliability
               and lasting value.
@@ -198,7 +196,7 @@ export function Hero() {
               <Magnetic>
                 <a
                   href="#contact"
-                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-sm bg-lemon px-6 py-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-navy shadow-[0_8px_30px_rgba(240,227,77,0.15)] transition-shadow duration-300 hover:shadow-[0_8px_35px_rgba(240,227,77,0.3)]"
+                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-sm bg-lemon px-7 py-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-navy shadow-[0_8px_30px_rgba(240,227,77,0.15)] transition-shadow duration-300 hover:shadow-[0_8px_35px_rgba(240,227,77,0.3)]"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-glacier-soft transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
                   <span className="relative z-10">Start a Project</span>
@@ -208,7 +206,7 @@ export function Hero() {
 
               <a
                 href="#work"
-                className="group inline-flex items-center gap-3 rounded-sm border border-glacier/35 bg-navy/25 px-6 py-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-glacier transition-all duration-300 hover:border-lemon hover:bg-navy/60 hover:text-lemon"
+                className="group inline-flex items-center gap-3 rounded-sm border border-glacier/45 bg-navy/25 px-7 py-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/95 transition-all duration-300 hover:border-lemon hover:bg-navy/60 hover:text-lemon"
               >
                 See the Work
                 <span className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10" />
@@ -220,7 +218,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.7 }}
-              className="mt-12 flex items-center justify-center gap-3 font-mono text-[0.58rem] uppercase tracking-[0.3em] text-glacier/50"
+              className="mt-12 flex items-center justify-center gap-3 font-mono text-[0.62rem] font-medium uppercase tracking-[0.3em] text-white/85"
             >
               <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
               Scroll to explore

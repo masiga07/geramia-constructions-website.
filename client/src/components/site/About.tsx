@@ -11,7 +11,7 @@ export function About() {
       <div className="container relative">
         <SectionHeading
           index="01"
-          label="The practice"
+          label="Practice"
           title="A contractor that reads the drawings,"
           accent="not just the programme."
           description={

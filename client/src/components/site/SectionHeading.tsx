@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitWords } from "@/components/motion/SplitWords";
@@ -12,10 +13,14 @@ type SectionHeadingProps = {
   align?: "left" | "between";
 };
 
-/**
- * Shared editorial header: a mono index rule, then a display headline with an
- * optional lemon accent phrase, then supporting copy.
- */
+const SECTION_LABELS: Record<string, string> = {
+  "01": "Practice",
+  "02": "Services",
+  "03": "Projects",
+  "04": "Process",
+  "05": "Contact",
+};
+
 export function SectionHeading({
   index,
   label,
@@ -25,13 +30,15 @@ export function SectionHeading({
   className = "",
   align = "between",
 }: SectionHeadingProps) {
+  const displayLabel = SECTION_LABELS[index] ?? label;
+
   return (
     <div className={className}>
       <Reveal direction="up" distance={18}>
         <div className="flex items-center gap-4 font-mono text-[0.62rem] uppercase tracking-[0.28em] text-glacier/55">
           <span className="text-lemon">{index}</span>
           <span className="h-px w-10 bg-lemon/40" />
-          <span>{label}</span>
+          <span>{displayLabel}</span>
           <span className="hairline hidden h-px flex-1 sm:block" />
         </div>
       </Reveal>
@@ -48,13 +55,19 @@ export function SectionHeading({
           {accent ? (
             <>
               {" "}
-              <SplitWords text={accent} stagger={0.045} className="text-lemon" />
+              <SplitWords
+                text={accent}
+                stagger={0.045}
+                className="text-lemon"
+              />
             </>
           ) : null}
         </h2>
 
         {description ? (
-          <div className="text-sm leading-relaxed text-[#DCE4EE]/90 lg:col-span-4">{description}</div>
+          <div className="text-sm leading-relaxed text-[#DCE4EE]/90 lg:col-span-4">
+            {description}
+          </div>
         ) : null}
       </div>
     </div>

@@ -10,17 +10,17 @@
 
 :root {
   --background: #071426;
-  --foreground: #eaf4ff;
+  --foreground: #f4f8ff;
   --card: #0d2038;
-  --card-foreground: #eaf4ff;
+  --card-foreground: #f4f8ff;
   --popover: #0d2038;
-  --popover-foreground: #eaf4ff;
+  --popover-foreground: #f4f8ff;
   --primary: #8bc9f5;
   --primary-foreground: #071426;
   --secondary: #142b45;
-  --secondary-foreground: #eaf4ff;
+  --secondary-foreground: #f4f8ff;
   --muted: #19334f;
-  --muted-foreground: #9bb4ca;
+  --muted-foreground: #c2d8e9;
   --accent: #f4d35e;
   --accent-foreground: #071426;
   --destructive: #ef4444;
@@ -35,22 +35,22 @@
   --geramia-blue: #8bc9f5;
   --geramia-blue-bright: #b8e2ff;
   --geramia-lemon: #f4d35e;
-  --geramia-white: #eaf4ff;
+  --geramia-white: #f4f8ff;
 }
 
 .dark {
   --background: #071426;
-  --foreground: #eaf4ff;
+  --foreground: #f4f8ff;
   --card: #0d2038;
-  --card-foreground: #eaf4ff;
+  --card-foreground: #f4f8ff;
   --popover: #0d2038;
-  --popover-foreground: #eaf4ff;
+  --popover-foreground: #f4f8ff;
   --primary: #8bc9f5;
   --primary-foreground: #071426;
   --secondary: #142b45;
-  --secondary-foreground: #eaf4ff;
+  --secondary-foreground: #f4f8ff;
   --muted: #19334f;
-  --muted-foreground: #9bb4ca;
+  --muted-foreground: #c2d8e9;
   --accent: #f4d35e;
   --accent-foreground: #071426;
   --destructive: #ef4444;
@@ -94,7 +94,7 @@
   --color-glacier: #8bc9f5;
   --color-glacier-bright: #b8e2ff;
   --color-glacier-soft: #d8efff;
-  --color-geramia-white: #eaf4ff;
+  --color-geramia-white: #f4f8ff;
 
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono-family);
@@ -104,6 +104,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
+
 /* =========================================
    GERAMIA GLOBAL PAGE CONTAINER
 ========================================= */
@@ -412,20 +413,23 @@
 }
 
 /* =========================================
-   BRAND GLASS LOGO PLAQUE
+   BRAND GLASS LOGO PLAQUE — TRANSPARENT BLUE
 ========================================= */
 
 .brand-glass-plaque {
   isolation: isolate;
   background: linear-gradient(
     125deg,
-    #9c831e 0%,
-    #fff2a0 18%,
-    #c9bb25 38%,
-    #fff7b0 57%,
-    #8f781a 78%,
-    #f0e34d 100%
+    rgba(139, 201, 245, 0.38) 0%,
+    rgba(65, 125, 175, 0.28) 45%,
+    rgba(184, 226, 255, 0.34) 100%
   );
+  border: 1px solid rgba(184, 226, 255, 0.35);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   clip-path: polygon(
     0 17%,
     7% 3%,
@@ -443,16 +447,16 @@
   background:
     linear-gradient(
       115deg,
-      rgba(13, 32, 56, 0.96),
-      rgba(7, 20, 38, 0.88)
+      rgba(13, 32, 56, 0.20),
+      rgba(7, 20, 38, 0.12)
     ),
     radial-gradient(
       circle at 15% 10%,
-      rgba(139, 201, 245, 0.22),
+      rgba(139, 201, 245, 0.12),
       transparent 55%
     );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   clip-path: polygon(
     0 17%,
     7% 3%,
@@ -472,56 +476,41 @@
 }
 
 /* =========================================
-   SIGNATURE ARCHITECTURAL GLASS
+   SIGNATURE ARCHITECTURAL GLASS — TRANSPARENT BLUE
 ========================================= */
 
 .geramia-glass-frame {
-  isolation: isolate;
-  border: 1px solid transparent;
-  border-radius: 30px 14px 30px 14px;
   background:
-    linear-gradient(#071426, #071426) padding-box,
+    linear-gradient(
+      135deg,
+      rgba(185, 198, 210, 0.34),
+      rgba(91, 116, 137, 0.22),
+      rgba(195, 207, 218, 0.30)
+    ) padding-box,
     linear-gradient(
       125deg,
-      #9c831e 0%,
-      #fff2a0 18%,
-      #c9bb25 38%,
-      #fff7b0 57%,
-      #8f781a 78%,
-      #f0e34d 100%
+      rgba(220, 231, 240, 0.58),
+      rgba(112, 145, 170, 0.30),
+      rgba(205, 220, 232, 0.48)
     ) border-box;
 }
 
 .geramia-glass-surface {
-  border-radius: 28px 12px 28px 12px;
   background: linear-gradient(
     125deg,
-    rgba(13, 32, 56, 0.96),
-    rgba(7, 20, 38, 0.91) 55%,
-    rgba(9, 27, 47, 0.96)
+    rgba(105, 128, 148, 0.17),
+    rgba(70, 91, 111, 0.11) 55%,
+    rgba(125, 146, 164, 0.16)
   );
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+
+  border: 1px solid rgba(210, 224, 236, 0.25);
+
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(139, 201, 245, 0.08);
-}
-
-@media (max-width: 640px) {
-  .geramia-glass-frame {
-    border-radius: 24px 12px 24px 12px;
-  }
-
-  .geramia-glass-surface {
-    border-radius: 22px 10px 22px 10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .geramia-glass-frame,
-  .geramia-glass-surface {
-    scroll-behavior: auto;
-  }
+    inset 0 1px 0 rgba(255, 255, 255, 0.19),
+    inset 0 -1px 0 rgba(139, 201, 245, 0.07);
 }
 
 /* =========================================
@@ -532,7 +521,7 @@
 .motto-trust-font {
   display: block;
   font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2.3rem, 5.5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -560,7 +549,7 @@
 .motto-quality-font {
   display: block;
   font-family: "Inter", Arial, sans-serif;
-  font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+  font-size: clamp(2.7rem, 6.3vw, 5.1rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -618,54 +607,25 @@
 }
 
 /* =========================================
-   GERAMIA PROJECT IMAGE ANIMATIONS
-   Subtle alternating zoom effect
+   RESTORE GERAMIA CURVED GLASS EDGES
 ========================================= */
 
-@keyframes project-image-zoom-in {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.06);
-  }
-}
-
-@keyframes project-image-zoom-out {
-  0%, 100% {
-    transform: scale(1.06);
-  }
-  50% {
-    transform: scale(1);
-  }
-}
-
-/* Keep image movement within its container */
-.project-image-animated {
+.geramia-glass-frame {
+  border-radius: 30px 14px 30px 14px !important;
   overflow: hidden;
 }
 
-.project-image-animated img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  will-change: transform;
+.geramia-glass-surface {
+  border-radius: 28px 12px 28px 12px !important;
+  overflow: hidden;
 }
 
-/* First image */
-.project-image-animated:nth-child(odd) img {
-  animation: project-image-zoom-in 8s ease-in-out infinite;
-}
+@media (max-width: 640px) {
+  .geramia-glass-frame {
+    border-radius: 24px 12px 24px 12px !important;
+  }
 
-/* Second image */
-.project-image-animated:nth-child(even) img {
-  animation: project-image-zoom-out 8s ease-in-out infinite;
-}
-
-/* Respect accessibility preferences */
-@media (prefers-reduced-motion: reduce) {
-  .project-image-animated img {
-    animation: none !important;
-    transform: none !important;
+  .geramia-glass-surface {
+    border-radius: 22px 10px 22px 10px !important;
   }
 }

@@ -14,7 +14,7 @@ export function Process() {
 
       <div className="container relative">
         <SectionHeading
-          index="04"
+          index="05"
           label="How we work"
           title="A clear process from"
           accent="start to finish."

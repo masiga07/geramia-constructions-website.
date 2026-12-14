@@ -24,9 +24,11 @@ export const NAV_LINKS = [
   { label: "Practice", href: "#practice", index: "01" },
   { label: "Services", href: "#services", index: "02" },
   { label: "Projects", href: "#work", index: "03" },
-  { label: "Process", href: "#process", index: "04" },
-  { label: "Contact", href: "#contact", index: "05" },
+  { label: "Gallery", href: "#gallery", index: "04" },
+  { label: "Process", href: "#process", index: "05" },
+  { label: "Contact", href: "#contact", index: "06" },
 ] as const;
+
 
 export const HERO_STATS = [
   { value: 32, suffix: "+", label: "Projects delivered" },

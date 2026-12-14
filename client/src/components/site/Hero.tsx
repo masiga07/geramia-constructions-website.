@@ -1,4 +1,3 @@
-
 import { useRef } from "react";
 import {
   motion,
@@ -9,7 +8,6 @@ import {
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { COMPANY, IMAGES } from "@/lib/site";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { SplitWords } from "@/components/motion/SplitWords";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -95,7 +93,7 @@ export function Hero() {
               <span>Nairobi, Kenya</span>
             </motion.div>
 
-            {/* Narrower, more transparent blue glass motto plaque */}
+            {/* Transparent glass hero motto card */}
             <motion.div
               initial={{ opacity: 0, y: 35, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -105,69 +103,20 @@ export function Hero() {
                   ? undefined
                   : { y: -4, transition: { duration: 0.4, ease: EASE } }
               }
-              className="geramia-glass-frame group relative mx-auto w-full max-w-4xl p-[2px] shadow-[0_24px_90px_rgba(0,0,0,0.38)]"
+              className="w-full"
             >
-              <div className="geramia-glass-surface relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-                {/* Subtle transparent blue glass atmosphere */}
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(139,201,245,0.10),transparent_48%),radial-gradient(ellipse_at_bottom_right,rgba(139,201,245,0.06),transparent_48%)]" />
+              <div className="hero-glass-card mx-auto">
+                <div className="accent-line-top" />
 
-                {/* Soft glass reflection */}
-                {!reduceMotion && (
-                  <motion.div
-                    className="pointer-events-none absolute -inset-y-full left-[-45%] w-[35%] rotate-[25deg] bg-gradient-to-r from-transparent via-white/15 to-transparent"
-                    animate={{ left: ["-45%", "135%"] }}
-                    transition={{
-                      duration: 8,
-                      repeat: Infinity,
-                      repeatDelay: 2,
-                      ease: "easeInOut",
-                    }}
-                  />
-                )}
+                <h1 className="headline-serif">
+                  BUILT ON TRUST.
+                </h1>
 
-                {/* Subtle white-blue glass highlight */}
-                <div className="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-white/65 to-transparent opacity-80" />
+                <h2 className="headline-blanka">
+                  DRIVEN BY QUALITY.
+                </h2>
 
-                {/* Top decorative blue accent */}
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: "76px" }}
-                  transition={{ duration: 1, delay: 1, ease: EASE }}
-                  className="relative mx-auto mb-6 h-[2px] bg-glacier shadow-[0_0_18px_rgba(139,201,245,0.45)] sm:mb-7"
-                />
-
-                <div className="relative z-10 text-center">
-                  <h1 className="font-display text-[clamp(2rem,6.5vw,5.7rem)] font-semibold uppercase leading-[1.08] tracking-[-0.045em]">
-                    <span className="block whitespace-nowrap">
-                      <SplitWords
-                        text="Built on Trust."
-                        delay={0.55}
-                        immediate
-                      />
-                    </span>
-
-                    <span className="mt-3 block whitespace-nowrap text-lemon">
-                      <SplitWords
-                        text="Driven by Quality."
-                        delay={0.8}
-                        immediate
-                        className="text-lemon"
-                      />
-                    </span>
-                  </h1>
-                </div>
-
-                {/* Bottom decorative blue accent */}
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: "76px" }}
-                  transition={{ duration: 1, delay: 1.15, ease: EASE }}
-                  className="relative mx-auto mt-6 h-[2px] bg-glacier/70 shadow-[0_0_14px_rgba(139,201,245,0.35)] sm:mt-7"
-                />
-
-                {/* Architectural corner detailing */}
-                <div className="pointer-events-none absolute left-0 top-0 h-12 w-12 rounded-tl-[28px] border-l border-t border-glacier/45" />
-                <div className="pointer-events-none absolute bottom-0 right-0 h-12 w-12 rounded-br-[28px] border-b border-r border-glacier/55" />
+                <div className="accent-line-bottom" />
               </div>
             </motion.div>
 

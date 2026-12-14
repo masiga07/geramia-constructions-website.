@@ -1,0 +1,1100 @@
+
+/* =========================================================
+   GERAMIA CONSTRUCTIONS LTD
+   ADMIN DASHBOARD — PREMIUM CORPORATE DESIGN
+   ========================================================= */
+
+.admin-dashboard {
+  --admin-bg: #071321;
+  --admin-sidebar: rgba(8, 22, 38, 0.94);
+  --admin-surface: rgba(15, 34, 54, 0.88);
+  --admin-surface-light: rgba(24, 47, 70, 0.76);
+  --admin-border: rgba(211, 225, 241, 0.10);
+  --admin-border-hover: rgba(230, 200, 79, 0.30);
+  --admin-text: #edf3fa;
+  --admin-muted: #9aacc0;
+  --admin-gold: #e6c84f;
+  --admin-gold-light: #fff0a4;
+  --admin-success: #4ade80;
+  --admin-danger: #f87171;
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--admin-text);
+  background:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(38, 73, 109, 0.24),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 25%,
+      rgba(230, 200, 79, 0.045),
+      transparent 32%
+    ),
+    var(--admin-bg);
+  animation: admin-page-enter 0.65s ease both;
+}
+
+.admin-dashboard *,
+.admin-dashboard *::before,
+.admin-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.admin-dashboard [hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes admin-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes admin-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes admin-sidebar-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes admin-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(230, 200, 79, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(230, 200, 79, 0.07);
+  }
+}
+
+/* =========================================================
+   MAIN APPLICATION LAYOUT
+   ========================================================= */
+
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.admin-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--admin-border);
+  background:
+    linear-gradient(
+      165deg,
+      rgba(17, 39, 61, 0.96),
+      rgba(7, 19, 33, 0.98)
+    );
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  animation: admin-sidebar-enter 0.5s ease both;
+}
+
+.admin-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0.6rem 1.8rem;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-sidebar-brand svg {
+  flex-shrink: 0;
+  color: var(--admin-gold);
+  filter: drop-shadow(0 0 8px rgba(230, 200, 79, 0.18));
+}
+
+.admin-sidebar-brand h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.admin-sidebar-brand p {
+  margin-top: 0.25rem;
+  color: var(--admin-muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-sidebar-label {
+  margin: 1.8rem 0 0.8rem;
+  padding-left: 0.8rem;
+  color: #72879d;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.admin-sidebar nav button,
+.admin-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #aebed0;
+  background: transparent;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    transform 0.22s ease;
+}
+
+.admin-sidebar nav button svg,
+.admin-nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar nav button:hover,
+.admin-nav-item:hover {
+  color: #fff;
+  border-color: rgba(211, 225, 241, 0.10);
+  background: rgba(255, 255, 255, 0.045);
+  transform: translateX(2px);
+}
+
+.admin-sidebar nav button.active,
+.admin-sidebar nav button[aria-current="page"],
+.admin-nav-item.active {
+  color: var(--admin-gold-light);
+  border-color: rgba(230, 200, 79, 0.19);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(230, 200, 79, 0.13),
+      rgba(230, 200, 79, 0.035)
+    );
+  box-shadow: inset 3px 0 0 var(--admin-gold);
+}
+
+.admin-sidebar nav button.active svg,
+.admin-sidebar nav button[aria-current="page"] svg {
+  color: var(--admin-gold);
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+  padding: 1.2rem 0.5rem 0;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-sidebar-footer p {
+  color: var(--admin-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   MOBILE SIDEBAR BACKDROP
+   ========================================================= */
+
+.admin-sidebar-backdrop {
+  display: none;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   ========================================================= */
+
+.admin-main {
+  width: calc(100% - 260px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 260px;
+  padding: 0 2.2rem 2.5rem;
+}
+
+.admin-content {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  margin: 0 -2.2rem 2.5rem;
+  padding: 0.8rem 2.2rem;
+  border-bottom: 1px solid var(--admin-border);
+  background: rgba(7, 19, 33, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.admin-topbar-left,
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-topbar h2 {
+  margin: 0;
+  color: #f5f7fa;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.admin-topbar p {
+  margin-top: 0.2rem;
+  color: var(--admin-muted);
+  font-size: 0.72rem;
+}
+
+.admin-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+  color: var(--admin-text);
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+}
+
+.admin-menu-toggle:hover {
+  border-color: var(--admin-border-hover);
+  color: var(--admin-gold);
+}
+
+.admin-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(230, 200, 79, 0.2);
+  border-radius: 999px;
+  color: var(--admin-gold-light);
+  background: rgba(230, 200, 79, 0.07);
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+/* =========================================================
+   WELCOME / PAGE HEADING
+   ========================================================= */
+
+.admin-welcome,
+.admin-page-heading {
+  position: relative;
+  margin-bottom: 2rem;
+  animation: admin-card-enter 0.6s ease both;
+}
+
+.admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--admin-gold);
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.admin-eyebrow::before {
+  width: 22px;
+  height: 1px;
+  background: var(--admin-gold);
+  content: "";
+}
+
+.admin-welcome h1,
+.admin-page-heading h1 {
+  margin-top: 0.65rem;
+  color: #f7f9fc;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.admin-welcome p,
+.admin-page-heading p {
+  margin-top: 0.75rem;
+  max-width: 650px;
+  color: var(--admin-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   WORKSPACE VISIBILITY
+   ========================================================= */
+
+.admin-workspace {
+  min-width: 0;
+  animation: admin-card-enter 0.5s ease both;
+}
+
+.admin-workspace[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   OVERVIEW GRID / STAT CARDS
+   ========================================================= */
+
+.admin-overview-grid,
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+
+.admin-stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 160px;
+  padding: 1.35rem;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 15px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 42, 65, 0.94),
+      rgba(11, 27, 45, 0.96)
+    );
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admin-stat-card::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 0 15px 0 100%;
+  background: rgba(230, 200, 79, 0.035);
+  content: "";
+  pointer-events: none;
+}
+
+.admin-stat-card:hover {
+  border-color: var(--admin-border-hover);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.22),
+    0 0 25px rgba(230, 200, 79, 0.035);
+  transform: translateY(-4px);
+}
+
+.admin-stat-card h3 {
+  color: #f4f7fb;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.admin-stat-card p {
+  margin-top: 0.5rem;
+  color: #aebed0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.admin-stat-card .admin-stat-value {
+  display: block;
+  margin-top: 1rem;
+  color: var(--admin-gold);
+  font-size: 1.6rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.admin-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(230, 200, 79, 0.17);
+  border-radius: 11px;
+  color: var(--admin-gold);
+  background: rgba(230, 200, 79, 0.07);
+}
+
+/* =========================================================
+   GLASS PANELS
+   ========================================================= */
+
+.admin-dashboard .glass-card,
+.admin-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 15px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 42, 65, 0.91),
+      rgba(11, 27, 45, 0.95)
+    );
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.admin-panel {
+  margin-bottom: 1.5rem;
+  padding: clamp(1.1rem, 2.5vw, 1.7rem);
+  animation: admin-card-enter 0.65s ease both;
+}
+
+.admin-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.admin-panel-header h2,
+.admin-panel-header h3 {
+  color: #f4f7fb;
+  font-size: 1.05rem;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+}
+
+.admin-panel-header p {
+  margin-top: 0.3rem;
+  color: var(--admin-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.admin-panel-header svg {
+  flex-shrink: 0;
+  color: var(--admin-gold);
+  filter: drop-shadow(0 0 9px rgba(230, 200, 79, 0.12));
+}
+
+/* =========================================================
+   INNER CARDS / RECORDS
+   ========================================================= */
+
+.admin-dashboard .glass-inner,
+.admin-inner-card {
+  min-width: 0;
+  border: 1px solid rgba(211, 225, 241, 0.09);
+  border-radius: 12px;
+  background: rgba(5, 17, 30, 0.42);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-dashboard .glass-inner:hover,
+.admin-inner-card:hover {
+  border-color: rgba(230, 200, 79, 0.19);
+  background: rgba(17, 39, 60, 0.65);
+}
+
+.admin-dashboard article.glass-inner,
+.admin-dashboard .glass-inner:has(> div > div > h4),
+.admin-inner-card {
+  padding: 1.1rem;
+}
+
+.admin-dashboard article h4,
+.admin-dashboard .glass-inner h4,
+.admin-inner-card h4 {
+  color: #f5f7fa;
+  font-weight: 650;
+}
+
+.admin-dashboard article a[href^="mailto:"] {
+  color: var(--admin-gold);
+  transition: color 0.2s ease;
+}
+
+.admin-dashboard article a[href^="mailto:"]:hover {
+  color: var(--admin-gold-light);
+}
+
+.admin-dashboard article .border-t {
+  border-color: var(--admin-border);
+}
+
+.admin-dashboard article .bg-white\/\[0\.04\] {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+.admin-dashboard input:not([type="file"]),
+.admin-dashboard textarea,
+.admin-dashboard select {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid rgba(211, 225, 241, 0.14);
+  border-radius: 9px;
+  background-color: #0b1c2f;
+  color: #f2f6fb;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.admin-dashboard input:not([type="file"]),
+.admin-dashboard select {
+  min-height: 42px;
+}
+
+.admin-dashboard textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-dashboard input:not([type="file"]):hover,
+.admin-dashboard textarea:hover,
+.admin-dashboard select:hover {
+  border-color: rgba(230, 200, 79, 0.35);
+}
+
+.admin-dashboard input:not([type="file"]):focus,
+.admin-dashboard textarea:focus,
+.admin-dashboard select:focus {
+  border-color: var(--admin-gold);
+  background-color: #10243a;
+  box-shadow: 0 0 0 3px rgba(230, 200, 79, 0.09);
+  outline: none;
+}
+
+.admin-dashboard input::placeholder,
+.admin-dashboard textarea::placeholder {
+  color: #71849a;
+}
+
+.admin-dashboard label {
+  color: #dce6f0;
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+
+.admin-dashboard input[type="checkbox"],
+.admin-dashboard input[type="radio"] {
+  width: auto;
+  accent-color: var(--admin-gold);
+}
+
+.admin-dashboard input[type="file"] {
+  max-width: 100%;
+  color: var(--admin-muted);
+  font-size: 0.78rem;
+}
+
+.admin-dashboard option {
+  color: #f2f6fb;
+  background: #0b1c2f;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.admin-dashboard button,
+.admin-dashboard a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-dashboard button:not(:disabled) {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.admin-dashboard button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.admin-dashboard button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-dashboard button svg {
+  flex-shrink: 0;
+}
+
+.admin-dashboard button.bg-lemon {
+  border: 1px solid rgba(255, 238, 157, 0.2);
+  box-shadow: 0 5px 16px rgba(230, 200, 79, 0.10);
+  font-weight: 650;
+}
+
+.admin-dashboard button.bg-lemon:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(230, 200, 79, 0.19);
+  transform: translateY(-2px);
+}
+
+.admin-dashboard button.border-red-400\/30:hover:not(:disabled) {
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+/* =========================================================
+   STATUS LABELS
+   ========================================================= */
+
+.admin-dashboard .rounded-full {
+  letter-spacing: 0.015em;
+}
+
+.admin-dashboard .bg-green-500\/10 {
+  border: 1px solid rgba(74, 222, 128, 0.14);
+}
+
+.admin-dashboard .bg-red-500\/10 {
+  border: 1px solid rgba(248, 113, 113, 0.14);
+}
+
+/* =========================================================
+   PROJECTS / ENQUIRIES / ADMIN LISTS
+   ========================================================= */
+
+.admin-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.admin-record {
+  padding: 1.1rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: rgba(5, 17, 30, 0.38);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-record:hover {
+  border-color: rgba(230, 200, 79, 0.22);
+  background: rgba(17, 39, 60, 0.52);
+}
+
+.admin-record h3,
+.admin-record h4 {
+  color: #f5f7fa;
+  font-weight: 650;
+}
+
+.admin-record p {
+  color: var(--admin-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.admin-record a {
+  color: var(--admin-gold);
+  text-decoration: none;
+}
+
+.admin-record a:hover {
+  color: var(--admin-gold-light);
+}
+
+/* =========================================================
+   IMAGE UPLOAD / GALLERY
+   ========================================================= */
+
+.admin-dashboard img {
+  display: block;
+  max-width: 100%;
+}
+
+.admin-dashboard .grid img {
+  transition: transform 0.4s ease;
+}
+
+.admin-dashboard .grid > div:has(img) {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 11px;
+  background: rgba(5, 17, 30, 0.55);
+}
+
+.admin-dashboard .grid > div:has(img):hover img {
+  transform: scale(1.035);
+}
+
+.admin-dashboard .border-dashed {
+  border-color: rgba(211, 225, 241, 0.18);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.admin-dashboard .bg-lemon.transition-all {
+  box-shadow: 0 0 12px rgba(230, 200, 79, 0.3);
+}
+
+/* =========================================================
+   EMPTY / ERROR STATES
+   ========================================================= */
+
+.admin-empty-state {
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed rgba(211, 225, 241, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.015);
+  text-align: center;
+}
+
+.admin-empty-state h3 {
+  margin-top: 0.8rem;
+  color: #eaf0f7;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.admin-empty-state p {
+  margin-top: 0.35rem;
+  color: var(--admin-muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.admin-dashboard .text-red-300 {
+  color: #fca5a5;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.admin-footer,
+.admin-dashboard > main > footer {
+  margin-top: 2.5rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-footer p,
+.admin-dashboard > main > footer p {
+  color: var(--admin-muted);
+  font-size: 0.73rem;
+  letter-spacing: 0.015em;
+  line-height: 1.7;
+}
+
+.admin-footer p:last-child,
+.admin-dashboard > main > footer p:last-child {
+  color: var(--admin-gold);
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   LOADING SCREEN
+   ========================================================= */
+
+.admin-dashboard.min-h-screen.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(230, 200, 79, 0.055),
+      transparent 35%
+    ),
+    var(--admin-bg);
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .admin-main {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .admin-topbar {
+    margin-right: -1.5rem;
+    margin-left: -1.5rem;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .admin-sidebar {
+    width: 235px;
+  }
+
+  .admin-main {
+    width: calc(100% - 235px);
+    margin-left: 235px;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-overview-grid,
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .admin-layout {
+    display: block;
+  }
+
+  .admin-sidebar {
+    width: min(290px, 85vw);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .admin-sidebar.is-open,
+  .admin-sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .admin-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: block;
+    visibility: hidden;
+    background: rgba(0, 0, 0, 0.58);
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .admin-sidebar-backdrop.is-open,
+  .admin-sidebar-backdrop.open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .admin-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 1.3rem 2rem;
+  }
+
+  .admin-topbar {
+    min-height: 68px;
+    margin: 0 -1.3rem 2rem;
+    padding: 0.7rem 1.3rem;
+  }
+
+  .admin-menu-toggle {
+    display: inline-flex;
+  }
+
+  .admin-welcome,
+  .admin-page-heading {
+    margin-bottom: 1.6rem;
+  }
+
+  .admin-welcome h1,
+  .admin-page-heading h1 {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+  }
+
+  .admin-panel {
+    padding: 1.1rem;
+  }
+
+  .admin-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .admin-dashboard article .flex.flex-col,
+  .admin-dashboard .glass-inner > .flex.flex-col {
+    align-items: stretch;
+  }
+
+  .admin-dashboard button,
+  .admin-dashboard a {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .admin-main {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .admin-topbar {
+    margin-right: -1rem;
+    margin-left: -1rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .admin-topbar h2 {
+    font-size: 0.85rem;
+  }
+
+  .admin-topbar p {
+    font-size: 0.65rem;
+  }
+
+  .admin-role-badge {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.62rem;
+  }
+
+  .admin-overview-grid,
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .admin-stat-card {
+    min-height: auto;
+    padding: 1.15rem;
+  }
+
+  .admin-welcome h1,
+  .admin-page-heading h1 {
+    font-size: 1.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-panel {
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .admin-dashboard .glass-inner {
+    border-radius: 10px;
+  }
+
+  .admin-panel-header {
+    gap: 0.75rem;
+  }
+
+  .admin-footer > div,
+  .admin-dashboard > main > footer > div {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.admin-dashboard button:focus-visible,
+.admin-dashboard a:focus-visible,
+.admin-dashboard input:focus-visible,
+.admin-dashboard textarea:focus-visible,
+.admin-dashboard select:focus-visible {
+  outline: 2px solid var(--admin-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard *,
+  .admin-dashboard *::before,
+  .admin-dashboard *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

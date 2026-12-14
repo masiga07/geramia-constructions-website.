@@ -85,7 +85,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Geramia brand colours */
   --color-navy: #071426;
   --color-navy-light: #0d2038;
   --color-lemon: #f0e34d;
@@ -106,7 +105,7 @@
 }
 
 /* =========================================
-   GERAMIA GLOBAL PAGE CONTAINER
+   GLOBAL PAGE CONTAINER
 ========================================= */
 
 @layer components {
@@ -274,6 +273,7 @@
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -284,27 +284,28 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
 
 @keyframes float {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
 }
 
 @keyframes pulse-glow {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.55;
     filter: brightness(1);
   }
+
   50% {
     opacity: 1;
     filter: brightness(1.25);
@@ -315,6 +316,7 @@
   0% {
     background-position: -200% center;
   }
+
   100% {
     background-position: 200% center;
   }
@@ -324,6 +326,7 @@
   0% {
     transform: translateY(-100%);
   }
+
   100% {
     transform: translateY(100vh);
   }
@@ -333,6 +336,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -342,6 +346,7 @@
   from {
     transform: translate3d(-50%, 0, 0);
   }
+
   to {
     transform: translate3d(0, 0, 0);
   }
@@ -413,7 +418,7 @@
 }
 
 /* =========================================
-   BRAND GLASS LOGO PLAQUE — TRANSPARENT BLUE
+   BRAND GLASS LOGO PLAQUE
 ========================================= */
 
 .brand-glass-plaque {
@@ -476,7 +481,7 @@
 }
 
 /* =========================================
-   SIGNATURE ARCHITECTURAL GLASS — TRANSPARENT BLUE
+   SIGNATURE ARCHITECTURAL GLASS
 ========================================= */
 
 .geramia-glass-frame {
@@ -496,93 +501,144 @@
 }
 
 .geramia-glass-surface {
-  background: linear-gradient(
-    125deg,
-    rgba(105, 128, 148, 0.17),
-    rgba(70, 91, 111, 0.11) 55%,
-    rgba(125, 146, 164, 0.16)
-  );
-
+  background-color: rgba(148, 163, 184, 0.12) !important;
   backdrop-filter: blur(12px) saturate(125%);
   -webkit-backdrop-filter: blur(12px) saturate(125%);
-
   border: 1px solid rgba(210, 224, 236, 0.25);
-
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.19),
     inset 0 -1px 0 rgba(139, 201, 245, 0.07);
 }
 
 /* =========================================
-   HOMEPAGE MOTTO — METALLIC TYPOGRAPHY
+   HOMEPAGE MOTTO — CINZEL + BLANKA
 ========================================= */
 
-/* Upper line: silver */
-.motto-trust-font {
+.headline-serif {
   display: block;
+  margin: 0 0 1.1rem;
+  color: #ffffff;
   font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(2.3rem, 5.5vw, 4.5rem);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   line-height: 1.15;
-  margin: 0 0 0.75rem;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
-.motto-trust-word {
-  display: inline-block;
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #eef2f7 38%,
-    #b8c2cf 52%,
-    #ffffff 82%,
-    #cfd6e0 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
-}
-
-/* Lower line: larger metallic gold */
-.motto-quality-font {
+.headline-blanka {
   display: block;
-  font-family: "Inter", Arial, sans-serif;
-  font-size: clamp(2.7rem, 6.3vw, 5.1rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: 1.15;
-  margin: 0;
-}
-
-.motto-quality-word {
-  display: inline-block;
+  margin: 0 0 2.2rem;
   background: linear-gradient(
     180deg,
-    #fff2b2 0%,
-    #f5cc5b 32%,
-    #b88218 52%,
-    #fae084 78%,
-    #c99324 100%
+    #fff0a8 0%,
+    #e8c252 48%,
+    #c5962c 100%
   );
-  -webkit-background-clip: text;
   background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
   -webkit-text-fill-color: transparent;
+  font-family: "Blanka", "Arial Black", sans-serif;
+  font-size: clamp(1.85rem, 4.3vw, 3.45rem);
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
 }
 
-/* Keep the motto fitting on narrow screens */
+/* =========================================
+   HERO MOTTO CARD
+========================================= */
+
+.hero-glass-card {
+  position: relative;
+  isolation: isolate;
+  max-width: 620px;
+  width: 90%;
+  padding: 28px 36px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(4px) saturate(115%);
+  -webkit-backdrop-filter: blur(4px) saturate(115%);
+  border-radius: 18px;
+  border: 1.5px solid #e5b84b;
+  box-shadow:
+    0 0 15px rgba(229, 184, 75, 0.22),
+    inset 0 0 8px rgba(229, 184, 75, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
 @media (max-width: 640px) {
-  .motto-trust-font {
-    font-size: clamp(1.65rem, 7vw, 2.5rem);
-    letter-spacing: 0.035em;
+  .hero-glass-card {
+    width: 94%;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+}
+
+.accent-line-top {
+  width: 90px;
+  height: 4px;
+  margin: 0 auto 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #e5c158 0%,
+    #f7df8b 50%,
+    #d4af37 100%
+  );
+  box-shadow: 0 0 14px rgba(229, 193, 88, 0.22);
+}
+
+.accent-line-bottom {
+  width: 90px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #b8d4e8 0%,
+    #e6f2fa 50%,
+    #b8d4e8 100%
+  );
+  box-shadow: 0 0 14px rgba(184, 212, 232, 0.2);
+}
+
+/* Mobile hero motto adjustments */
+
+@media (max-width: 600px) {
+  .hero-glass-card {
+    padding: 3rem 1.25rem;
+    border-radius: 20px;
   }
 
-  .motto-quality-font {
-    font-size: clamp(1.9rem, 8vw, 2.9rem);
-    letter-spacing: 0.02em;
+  .headline-serif {
+    font-size: clamp(1.55rem, 7vw, 2.3rem);
+    letter-spacing: 0.035em;
+    margin-bottom: 1rem;
+  }
+
+  .headline-blanka {
+    font-size: clamp(1.45rem, 6.4vw, 2.25rem);
+    letter-spacing: 0.035em;
+    line-height: 1.25;
+    margin-bottom: 1.8rem;
+  }
+
+  .accent-line-top,
+  .accent-line-bottom {
+    width: 65px;
+    height: 3px;
+  }
+
+  .accent-line-top {
+    margin-bottom: 1.8rem;
   }
 }
 
@@ -628,4 +684,251 @@
   .geramia-glass-surface {
     border-radius: 22px 10px 22px 10px !important;
   }
+}
+
+/* Remove grey glass surrounding the Geramia logo only */
+
+.geramia-glass-frame:has(.geramia-logo-background),
+.geramia-glass-surface:has(.geramia-logo-background) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Remove decorative glass edges around the logo */
+
+.geramia-glass-frame:has(.geramia-logo-background)::before,
+.geramia-glass-frame:has(.geramia-logo-background)::after,
+.geramia-glass-surface:has(.geramia-logo-background)::before,
+.geramia-glass-surface:has(.geramia-logo-background)::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Keep each hero motto on one line across screen sizes */
+
+.headline-serif,
+.headline-blanka {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.headline-serif {
+  font-size: clamp(1.35rem, 4vw, 3rem);
+  letter-spacing: 0.035em;
+}
+
+.headline-blanka {
+  font-size: clamp(1.25rem, 3.8vw, 2.8rem);
+  letter-spacing: 0.025em;
+}
+
+@media (max-width: 480px) {
+  .headline-serif {
+    font-size: clamp(1.2rem, 6vw, 1.7rem);
+  }
+
+  .headline-blanka {
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+  }
+}
+
+/* Make DRIVEN BY QUALITY more prominent */
+
+.headline-blanka {
+  font-size: clamp(1.6rem, 4.5vw, 3.5rem);
+}
+
+@media (max-width: 480px) {
+  .headline-blanka {
+    font-size: clamp(1.4rem, 6.5vw, 1.9rem);
+  }
+}
+
+/* =========================================
+   GERAMIA ADMIN GALLERY — DARK GLASS THEME
+========================================= */
+
+.gallery-manager-form {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(139, 201, 245, 0.22) !important;
+  border-radius: 16px !important;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 43, 68, 0.94),
+      rgba(7, 20, 38, 0.97)
+    ) !important;
+  color: #f4f8ff !important;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gallery-manager-form h3 {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.gallery-manager-form label {
+  display: block;
+  color: #dceafa !important;
+  font-weight: 600 !important;
+  margin-bottom: 6px;
+}
+
+/* Text fields, dropdowns and descriptions */
+
+.gallery-manager-form input:not([type="file"]),
+.gallery-manager-form select,
+.gallery-manager-form textarea {
+  width: 100%;
+  background: rgba(5, 20, 38, 0.82) !important;
+  color: #f4f8ff !important;
+  border: 1px solid rgba(139, 201, 245, 0.3) !important;
+  border-radius: 8px;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #f4f8ff !important;
+}
+
+.gallery-manager-form input::placeholder,
+.gallery-manager-form textarea::placeholder {
+  color: #9bb4ca !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #9bb4ca !important;
+}
+
+.gallery-manager-form select option {
+  background: #102943 !important;
+  color: #f4f8ff !important;
+}
+
+/* Focus states */
+
+.gallery-manager-form input:focus,
+.gallery-manager-form select:focus,
+.gallery-manager-form textarea:focus {
+  border-color: #f4d35e !important;
+  outline: 2px solid rgba(244, 211, 94, 0.16);
+  outline-offset: 1px;
+}
+
+/* File upload field */
+
+.gallery-manager-form input[type="file"] {
+  width: 100%;
+  background: rgba(5, 20, 38, 0.82) !important;
+  color: #f4f8ff !important;
+  -webkit-text-fill-color: #f4f8ff !important;
+  border: 1px solid rgba(139, 201, 245, 0.3) !important;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.gallery-manager-form input[type="file"]::file-selector-button {
+  background: #f4d35e !important;
+  color: #071426 !important;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 12px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+/* Refresh and other form buttons */
+
+.gallery-manager-form button {
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+/* Consistent dashboard glass styling */
+
+.gallery-manager-form:focus-within {
+  border-color: rgba(139, 201, 245, 0.35) !important;
+}
+/* =========================================
+   GERAMIA GALLERY - REMOVE WHITE CONTAINERS
+========================================= */
+
+.gallery-manager-form,
+.gallery-manager-form * {
+  --tw-border-opacity: 1;
+}
+
+/* Gallery manager outer panels */
+.gallery-manager-form,
+.gallery-manager-form + div,
+.gallery-manager-form ~ div {
+  border-color: #24415f !important;
+}
+
+/* Dark navy glass surfaces */
+.gallery-manager-form + div,
+.gallery-manager-form ~ div {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 43, 72, 0.96),
+    rgba(7, 24, 44, 0.98)
+  ) !important;
+  color: #f4f8ff !important;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Prevent white borders on nested gallery panels */
+.gallery-manager-form + div *,
+.gallery-manager-form ~ div * {
+  border-color: rgba(110, 170, 215, 0.22);
+}
+/* =========================================
+   GERAMIA GALLERY - FINAL NAVY GLASS THEME
+========================================= */
+
+/* Outer page background */
+.gallery-manager {
+  background: #071324 !important;
+  color: #ffffff !important;
+}
+
+/* Gallery form and inner card containers */
+.gallery-manager-form,
+.gallery-manager-card,
+.gallery-manager > div {
+  background: linear-gradient(
+    135deg,
+    #0d223f 0%,
+    #173a69 100%
+  ) !important;
+
+  border: 1px solid rgba(190, 215, 240, 0.22) !important;
+  border-radius: 16px;
+  color: #ffffff !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* Gallery heading */
+.gallery-manager h2,
+.gallery-manager h3 {
+  color: #ffffff !important;
+}
+
+/* Gallery image count heading */
+.gallery-manager h2 {
+  color: #ffffff !important;
+}
+
+/* Keep labels readable */
+.gallery-manager label {
+  color: #e4efff !important;
 }

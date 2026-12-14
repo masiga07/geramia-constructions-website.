@@ -96,6 +96,27 @@ export async function createAdminAccount(account: InsertAdminAccount) {
   return getAdminByEmail(normalizedAccount.email);
 }
 
+/**
+ * Permanently delete an administrator account.
+ * The database only permits deletion when the account is inactive.
+ */
+export async function deleteInactiveAdminAccount(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+
+  await db
+    .delete(adminAccounts)
+    .where(
+      and(
+        eq(adminAccounts.id, id),
+        eq(adminAccounts.isActive, 0),
+        eq(adminAccounts.adminLevel, "owner"),
+      ),
+    );
+
+  return { success: true } as const;
+}
+
 export async function createAdminSession(
   adminId: number,
   tokenHash: string,
@@ -168,6 +189,7 @@ export async function deleteAllAdminSessions(adminId: number) {
     .delete(adminSessions)
     .where(eq(adminSessions.adminId, adminId));
 }
+
 export async function countActiveCreatorAccounts() {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");

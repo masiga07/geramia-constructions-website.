@@ -18,10 +18,8 @@ function BrandGlassPlaque() {
       className="geramia-glass-frame relative ml-4 shrink-0 p-[2px] shadow-[0_12px_38px_rgba(0,0,0,0.4)] sm:ml-5 lg:ml-8"
     >
       <div className="geramia-glass-surface relative flex min-h-[64px] items-center overflow-hidden px-5 py-2.5 sm:min-h-[70px] sm:px-6">
-        {/* Subtle blue-white glass atmosphere */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.10),transparent_35%,rgba(139,201,245,0.07))]" />
 
-        {/* Moving reflection */}
         {!reduceMotion && (
           <motion.div
             className="pointer-events-none absolute -inset-y-full left-[-50%] w-[35%] rotate-[25deg] bg-gradient-to-r from-transparent via-white/20 to-transparent"
@@ -37,12 +35,10 @@ function BrandGlassPlaque() {
 
         <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/65 to-transparent" />
 
-        {/* Original Geramia logo artwork */}
         <div className="relative z-10">
           <Logo className="transition-transform duration-500 group-hover:scale-[1.03]" />
         </div>
 
-        {/* Blue architectural detailing */}
         <span className="pointer-events-none absolute bottom-2.5 left-3.5 h-3 w-3 rounded-bl-sm border-b border-l border-glacier/60" />
         <span className="pointer-events-none absolute right-3.5 top-2.5 h-3 w-3 rounded-tr-sm border-r border-t border-glacier/60" />
       </div>
@@ -193,17 +189,17 @@ export function Nav() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8, scale: 0.97 }}
                     transition={{ duration: 0.22, ease: EASE }}
-                    className="absolute right-0 top-[calc(100%+12px)] z-[80] w-[min(19rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-glacier/20 bg-navy/95 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+                    className="mobile-menu-dropdown absolute right-0 top-[calc(100%+12px)] z-[80] w-[220px] max-w-[65vw] overflow-hidden rounded-[14px] border border-white/15 bg-[#0f172a]/[0.55] shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-[12px]"
                   >
-                    <div className="border-b border-glacier/10 px-5 py-3">
-                      <p className="font-mono text-[0.6rem] uppercase tracking-[0.24em] text-lemon/85">
+                    <div className="border-b border-white/10 px-4 py-2.5">
+                      <p className="font-mono text-[0.58rem] uppercase tracking-[0.24em] text-lemon/90">
                         Navigation
                       </p>
                     </div>
 
                     <nav
                       aria-label="Mobile"
-                      className="max-h-[min(65vh,28rem)] overflow-y-auto p-2"
+                      className="max-h-[min(65vh,28rem)] overflow-y-auto p-1.5"
                     >
                       {NAV_LINKS.map((link, index) => (
                         <motion.a
@@ -216,35 +212,37 @@ export function Nav() {
                             duration: 0.2,
                             delay: reduceMotion ? 0 : index * 0.035,
                           }}
-                          className="group flex items-center justify-between rounded-xl px-4 py-3 text-white/95 transition-colors hover:bg-glacier/[0.07] hover:text-lemon"
+                          className="group flex items-center justify-between rounded-lg px-3 py-2 text-white/95 transition-colors hover:bg-white/[0.08] hover:text-lemon [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]"
                         >
-                          <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+                          <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em]">
                             {link.label}
                           </span>
-                          <span className="font-mono text-[0.6rem] tracking-wider text-lemon/85">
+                          <span className="font-mono text-[0.58rem] tracking-wider text-lemon/90">
                             {link.index}
                           </span>
                         </motion.a>
                       ))}
                     </nav>
 
-                    <div className="space-y-2 border-t border-glacier/10 px-5 py-4">
+                    <div className="space-y-2 border-t border-white/10 px-4 py-3">
                       <a
                         href={COMPANY.phoneHref}
-                        className="block font-mono text-xs font-semibold text-white/95 transition-colors hover:text-lemon"
+                        className="block font-mono text-[0.7rem] font-semibold text-white/95 transition-colors hover:text-lemon [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]"
                       >
                         {COMPANY.phone}
                       </a>
+
                       <a
                         href={`mailto:${COMPANY.email}`}
-                        className="block break-all font-mono text-[0.68rem] text-white/85 transition-colors hover:text-lemon"
+                        className="block break-all font-mono text-[0.62rem] text-white/90 transition-colors hover:text-lemon [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]"
                       >
                         {COMPANY.email}
                       </a>
+
                       <a
                         href="#contact"
                         onClick={() => setOpen(false)}
-                        className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-lemon px-4 py-3 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-navy transition-colors hover:bg-[#fff4a8]"
+                        className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-lemon px-3 py-2.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-navy transition-colors hover:bg-[#fff4a8]"
                       >
                         Start a project
                         <ArrowUpRight className="h-3.5 w-3.5" />

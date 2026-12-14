@@ -17,8 +17,9 @@ const SECTION_LABELS: Record<string, string> = {
   "01": "Practice",
   "02": "Services",
   "03": "Projects",
-  "04": "Process",
-  "05": "Contact",
+  "04": "Gallery",
+  "05": "Process",
+  "06": "Contact",
 };
 
 export function SectionHeading({
@@ -30,7 +31,7 @@ export function SectionHeading({
   className = "",
   align = "between",
 }: SectionHeadingProps) {
-  const displayLabel = SECTION_LABELS[index] ?? label;
+  const correctedLabel = SECTION_LABELS[index] ?? label;
 
   return (
     <div className={className}>
@@ -38,7 +39,7 @@ export function SectionHeading({
         <div className="flex items-center gap-4 font-mono text-[0.62rem] uppercase tracking-[0.28em] text-glacier/55">
           <span className="text-lemon">{index}</span>
           <span className="h-px w-10 bg-lemon/40" />
-          <span>{displayLabel}</span>
+          <span>{correctedLabel}</span>
           <span className="hairline hidden h-px flex-1 sm:block" />
         </div>
       </Reveal>

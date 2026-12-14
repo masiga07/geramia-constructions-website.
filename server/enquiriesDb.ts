@@ -1,4 +1,5 @@
-import { desc, eq } from "drizzle-orm";
+
+import { and, desc, eq } from "drizzle-orm";
 import {
   contactEnquiries,
   InsertContactEnquiry,
@@ -57,6 +58,29 @@ export async function updateContactEnquiryStatus(
     .update(contactEnquiries)
     .set({ status })
     .where(eq(contactEnquiries.id, id));
+
+  return { success: true } as const;
+}
+
+/**
+ * Permanently delete an enquiry only if it has been marked as responded.
+ * Intended for administrator use only.
+ */
+export async function deleteRespondedContactEnquiry(id: number) {
+  const db = await getDb();
+
+  if (!db) {
+    throw new Error("Database is not available");
+  }
+
+  const result = await db
+    .delete(contactEnquiries)
+    .where(
+      and(
+        eq(contactEnquiries.id, id),
+        eq(contactEnquiries.status, "responded"),
+      ),
+    );
 
   return { success: true } as const;
 }

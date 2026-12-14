@@ -1,3 +1,4 @@
+
 type LogoProps = {
   className?: string;
   compact?: boolean;
@@ -5,7 +6,9 @@ type LogoProps = {
 
 export function Logo({ className = "", compact = false }: LogoProps) {
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
+    <span
+      className={`geramia-logo-background flex items-center gap-3 rounded-[14px] bg-[#071426] px-4 py-3 ${className}`}
+    >
       <svg
         viewBox="0 0 64 64"
         className="h-10 w-10 shrink-0"

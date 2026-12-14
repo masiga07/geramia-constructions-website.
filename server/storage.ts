@@ -1,7 +1,8 @@
 
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
+import { saveProjectImageUpload } from "./projectImageUpload";
 
 /**
  * Returns the directory used for uploaded and generated files.
@@ -85,6 +86,30 @@ export async function storagePut(
     key,
     url: getPublicUrl(key),
   };
+}
+
+/**
+ * Delete a stored file using its storage key.
+ * Returns false if the file does not exist.
+ */
+export async function storageDelete(relKey: string): Promise<boolean> {
+  const key = normalizeKey(relKey);
+  const filePath = getFilePath(key);
+
+  try {
+    await unlink(filePath);
+    return true;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      "code" in error &&
+      error.code === "ENOENT"
+    ) {
+      return false;
+    }
+
+    throw error;
+  }
 }
 
 export async function storageGet(

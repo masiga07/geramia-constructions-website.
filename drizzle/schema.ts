@@ -89,6 +89,29 @@ export const projectImages = mysqlTable("project_images", {
 });
 
 /**
+ * Independent Gallery images.
+ * These records are not connected to the Projects table.
+ */
+export const galleryImages = mysqlTable("gallery_images", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  category: mysqlEnum("category", [
+    "residential",
+    "commercial",
+    "industrial",
+    "road-marking",
+    "ongoing-projects",
+  ]).notNull(),
+  location: varchar("location", { length: 255 }),
+  imagePath: varchar("imagePath", { length: 500 }).notNull(),
+  storageKey: varchar("storageKey", { length: 500 }).notNull(),
+  isPublished: int("isPublished").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+/**
  * Enquiries submitted through the public Contact form.
  */
 export const contactEnquiries = mysqlTable("contact_enquiries", {
@@ -120,6 +143,9 @@ export type InsertProject = typeof projects.$inferInsert;
 
 export type ProjectImage = typeof projectImages.$inferSelect;
 export type InsertProjectImage = typeof projectImages.$inferInsert;
+
+export type GalleryImage = typeof galleryImages.$inferSelect;
+export type InsertGalleryImage = typeof galleryImages.$inferInsert;
 
 export type ContactEnquiry = typeof contactEnquiries.$inferSelect;
 export type InsertContactEnquiry = typeof contactEnquiries.$inferInsert;

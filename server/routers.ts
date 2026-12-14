@@ -3,8 +3,6 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { saveProjectImageUpload } from "./projectImageUpload";
-
 import {
   publicProcedure,
   contentAdminProcedure,
@@ -23,15 +21,19 @@ import {
   updateProject,
 } from "./projectsDb";
 
+import { saveProjectImageUpload } from "./projectImageUpload";
+
 import {
   createContactEnquiry,
   listContactEnquiries,
   updateContactEnquiryStatus,
+  deleteRespondedContactEnquiry,
 } from "./enquiriesDb";
 
 import {
   createAdminAccount,
   deleteAllAdminSessions,
+  deleteInactiveAdminAccount,
   getAdminByEmail,
   getAdminById,
   listAdminAccounts,
@@ -45,6 +47,18 @@ import {
   logoutAdminSession,
   verifyAdminPassword,
 } from "./adminAuth";
+
+import {
+  listAllGalleryImages,
+  listPublishedGalleryImages,
+  getGalleryImageById,
+  updateGalleryImage,
+  setGalleryImagePublished,
+  deleteGalleryImage,
+} from "./galleryDb";
+
+import { saveGalleryImageUpload } from "./galleryImageUpload";
+import { storageDelete } from "./storage";
 
 // PROJECT VALIDATION
 
@@ -89,9 +103,48 @@ const projectImageInput = z.object({
 
 const uploadProjectImageInput = z.object({
   projectId: z.number().int().positive(),
-  dataUrl: z.string().min(1).max(10_000_000),
+  dataUrl: z.string().min(1).max(10 * 1024 * 1024),
   altText: z.string().trim().min(1).max(255),
-  sortOrder: z.number().int().min(0).default(0),
+  sortOrder: z.number().int().min(0),
+});
+
+// GALLERY VALIDATION
+
+const galleryCategory = z.enum([
+  "residential",
+  "commercial",
+  "industrial",
+  "road-marking",
+  "ongoing-projects",
+]);
+
+const uploadGalleryImageInput = z.object({
+  title: z.string().trim().min(1).max(255),
+  description: z.string().trim().max(10000).optional(),
+  category: galleryCategory,
+  location: z.string().trim().max(255).optional(),
+  dataUrl: z.string().min(1).max(10 * 1024 * 1024),
+  isPublished: z.union([z.literal(0), z.literal(1)]).optional(),
+});
+
+const updateGalleryImageInput = z.object({
+  id: z.number().int().positive(),
+  title: z.string().trim().min(1).max(255).optional(),
+  description: z.string().trim().max(10000).optional(),
+  category: galleryCategory.optional(),
+  location: z.string().trim().max(255).optional(),
+}).refine(
+  (input) => Object.keys(input).some((key) => key !== "id"),
+  { message: "At least one Gallery field must be provided." },
+);
+
+const galleryImageIdInput = z.object({
+  id: z.number().int().positive(),
+});
+
+const setGalleryPublishedInput = z.object({
+  id: z.number().int().positive(),
+  isPublished: z.union([z.literal(0), z.literal(1)]),
 });
 
 // ADMIN VALIDATION
@@ -119,6 +172,10 @@ const updateAdminInput = z.object({
   { message: "At least one administrator field must be provided." },
 );
 
+const adminAccountIdInput = z.object({
+  id: z.number().int().positive(),
+});
+
 // CONTACT ENQUIRY VALIDATION
 
 const createEnquiryInput = z.object({
@@ -139,9 +196,9 @@ const updateEnquiryStatusInput = z.object({
 // APPLICATION ROUTER
 
 export const appRouter = router({
+  // EXISTING USER AUTHENTICATION
   system: systemRouter,
 
-  // EXISTING USER AUTHENTICATION
   auth: router({
     me: publicProcedure.query(({ ctx }) => ctx.user),
 
@@ -169,7 +226,10 @@ export const appRouter = router({
         if (
           !account ||
           account.isActive !== 1 ||
-          !(await verifyAdminPassword(input.password, account.passwordHash))
+          !(await verifyAdminPassword(
+            input.password,
+            account.passwordHash,
+          ))
         ) {
           throw new Error("Invalid email or password.");
         }
@@ -227,7 +287,9 @@ export const appRouter = router({
         const existing = await getAdminByEmail(input.email);
 
         if (existing) {
-          throw new Error("An administrator with this email already exists.");
+          throw new Error(
+            "An administrator with this email already exists.",
+          );
         }
 
         const passwordHash = await hashAdminPassword(input.password);
@@ -254,7 +316,9 @@ export const appRouter = router({
         }
 
         if (target.adminLevel === "creator") {
-          throw new Error("The Creator account cannot be modified here.");
+          throw new Error(
+            "The Creator account cannot be modified here.",
+          );
         }
 
         await updateAdminAccount(id, updates);
@@ -262,6 +326,39 @@ export const appRouter = router({
         if (updates.isActive === 0) {
           await deleteAllAdminSessions(id);
         }
+
+        return { success: true } as const;
+      }),
+
+    // PERMANENTLY DELETE AN INACTIVE OWNER ACCOUNT
+    deleteInactive: creatorProcedure
+      .input(adminAccountIdInput)
+      .mutation(async ({ input, ctx }) => {
+        const target = await getAdminById(input.id);
+
+        if (!target) {
+          throw new Error("Administrator account not found.");
+        }
+
+        if (target.id === ctx.admin.id) {
+          throw new Error(
+            "You cannot delete your own administrator account.",
+          );
+        }
+
+        if (target.adminLevel !== "owner") {
+          throw new Error(
+            "Only Owner accounts can be permanently deleted.",
+          );
+        }
+
+        if (target.isActive !== 0) {
+          throw new Error(
+            "Deactivate this administrator account before deleting it.",
+          );
+        }
+
+        await deleteInactiveAdminAccount(input.id);
 
         return { success: true } as const;
       }),
@@ -292,7 +389,20 @@ export const appRouter = router({
     updateStatus: contentAdminProcedure
       .input(updateEnquiryStatusInput)
       .mutation(async ({ input }) => {
-        await updateContactEnquiryStatus(input.id, input.status);
+        await updateContactEnquiryStatus(
+          input.id,
+          input.status,
+        );
+
+        return { success: true } as const;
+      }),
+
+    // PERMANENTLY DELETE A RESPONDED ENQUIRY
+    deleteResponded: contentAdminProcedure
+      .input(adminAccountIdInput)
+      .mutation(async ({ input }) => {
+        await deleteRespondedContactEnquiry(input.id);
+
         return { success: true } as const;
       }),
   }),
@@ -343,7 +453,6 @@ export const appRouter = router({
         return { success: true } as const;
       }),
 
-    // DIRECT IMAGE UPLOAD FROM ADMIN DASHBOARD
     uploadImage: contentAdminProcedure
       .input(uploadProjectImageInput)
       .mutation(async ({ input }) => {
@@ -363,10 +472,99 @@ export const appRouter = router({
       }),
 
     delete: contentAdminProcedure
-      .input(z.object({ id: z.number().int().positive() }))
+      .input(galleryImageIdInput)
       .mutation(async ({ input }) => {
         await deleteProject(input.id);
         return { success: true } as const;
+      }),
+  }),
+
+  // GALLERY MANAGEMENT
+  gallery: router({
+    // Admin retrieves all images, including unpublished images.
+    adminList: contentAdminProcedure.query(async () => {
+      return await listAllGalleryImages();
+    }),
+
+    // Public website retrieves published images only.
+    publicList: publicProcedure.query(async () => {
+      return await listPublishedGalleryImages();
+    }),
+
+    // Upload a new Gallery image.
+    uploadImage: contentAdminProcedure
+      .input(uploadGalleryImageInput)
+      .mutation(async ({ input }) => {
+        return await saveGalleryImageUpload(input);
+      }),
+
+    // Edit Gallery image details.
+    update: contentAdminProcedure
+      .input(updateGalleryImageInput)
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+
+        const existing = await getGalleryImageById(id);
+
+        if (!existing) {
+          throw new Error("Gallery image not found.");
+        }
+
+        await updateGalleryImage(id, {
+          ...updates,
+          description: updates.description ?? undefined,
+          location: updates.location ?? undefined,
+        });
+
+        return { success: true } as const;
+      }),
+
+    // Publish or unpublish an image.
+    setPublished: contentAdminProcedure
+      .input(setGalleryPublishedInput)
+      .mutation(async ({ input }) => {
+        const existing = await getGalleryImageById(input.id);
+
+        if (!existing) {
+          throw new Error("Gallery image not found.");
+        }
+
+        await setGalleryImagePublished(
+          input.id,
+          input.isPublished,
+        );
+
+        return { success: true } as const;
+      }),
+
+    // Delete an image and its stored file.
+    delete: contentAdminProcedure
+      .input(galleryImageIdInput)
+      .mutation(async ({ input }) => {
+        const existing = await getGalleryImageById(input.id);
+
+        if (!existing) {
+          throw new Error("Gallery image not found.");
+        }
+
+        await deleteGalleryImage(input.id);
+
+        let storageCleanupPending = false;
+
+        try {
+          await storageDelete(existing.storageKey);
+        } catch (error) {
+          console.error(
+            "Gallery image file cleanup failed:",
+            error,
+          );
+          storageCleanupPending = true;
+        }
+
+        return {
+          success: true,
+          storageCleanupPending,
+        } as const;
       }),
   }),
 });

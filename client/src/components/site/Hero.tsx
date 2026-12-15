@@ -46,8 +46,8 @@ export function Hero() {
       </motion.div>
 
       {/* Background atmosphere */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-r from-ink/95 via-navy/75 to-navy/25" />
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-navy via-navy/35 to-ink/45" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-r from-ink/65 via-navy/30 to-transparent" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
 
       <motion.div
         className="absolute inset-0 z-0 blueprint-grid opacity-70"

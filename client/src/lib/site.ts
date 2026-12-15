@@ -5,7 +5,7 @@
  */
 
 export const IMAGES = {
-  hero: "/images/eldoret-packhouse/afa-packhouse-02.webp",
+  hero: "/images/geramia-hero-construction.png.webp",
   about: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-2.webp",
   residential: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-3.webp",
   commercial: "/manus-storage/async-images/uVbPb5xDOMYrRh2JNQJGr8/image-4.webp",

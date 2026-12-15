@@ -558,20 +558,21 @@
 .hero-glass-card {
   position: relative;
   isolation: isolate;
-  max-width: 620px;
-  width: 90%;
-  padding: 28px 36px;
-  margin: 0 auto;
-  box-sizing: border-box;
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(4px) saturate(115%);
-  -webkit-backdrop-filter: blur(4px) saturate(115%);
-  border-radius: 18px;
-  border: 1.5px solid #e5b84b;
+  width: min(100% - 32px, 780px);
+  margin-inline: auto;
+
+  background: rgba(10, 24, 43, 0.48);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 22px;
+
+  padding: clamp(24px, 4vw, 42px);
+
   box-shadow:
-    0 0 15px rgba(229, 184, 75, 0.22),
-    inset 0 0 8px rgba(229, 184, 75, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 20px 55px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 @media (max-width: 640px) {
@@ -639,6 +640,52 @@
 
   .accent-line-top {
     margin-bottom: 1.8rem;
+  }
+}
+/* Subtle animated gold border */
+.hero-glass-card {
+  border: 1px solid rgba(212, 175, 55, 0.65);
+}
+
+/* Moving shine strictly along the border */
+.hero-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 215, 0, 0.25) 38%,
+    #fff4b0 50%,
+    rgba(255, 215, 0, 0.25) 62%,
+    transparent 80%
+  );
+
+  background-size: 250% 100%;
+  background-position: 100% 0;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: gold-border-shine 5s ease-in-out infinite;
+}
+
+@keyframes gold-border-shine {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass-card::after {
+    animation: none;
   }
 }
 

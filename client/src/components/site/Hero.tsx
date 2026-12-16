@@ -1,3 +1,4 @@
+
 import { useRef } from "react";
 import {
   motion,
@@ -120,12 +121,12 @@ export function Hero() {
               </div>
             </motion.div>
 
-            {/* Description */}
+            {/* Description - improved contrast only */}
             <motion.p
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 1.05, ease: EASE }}
-              className="mx-auto mt-9 max-w-3xl text-center text-sm leading-[1.9] text-white/95 sm:mt-10 sm:text-base"
+              className="mx-auto mt-9 max-w-3xl rounded-xl border border-white/15 bg-[#071426]/85 px-5 py-5 text-center text-sm leading-[1.9] text-white sm:mt-10 sm:px-8 sm:py-6 sm:text-base shadow-[0_12px_40px_rgba(0,0,0,0.25)] backdrop-blur-md"
             >
               Geramia Constructions Ltd delivers quality residential,
               commercial, industrial and institutional construction,

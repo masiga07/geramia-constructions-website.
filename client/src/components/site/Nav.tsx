@@ -1,11 +1,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
 import { COMPANY, NAV_LINKS } from "@/lib/site";
 import { Logo } from "./Logo";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+const NAVIGATION_LINKS = [
+  {
+    href: "#top",
+    label: "Home",
+    index: "01",
+  },
+  ...NAV_LINKS.map((link, index) => ({
+    ...link,
+    index: String(index + 2).padStart(2, "0"),
+  })),
+];
 
 function BrandGlassPlaque() {
   const reduceMotion = useReducedMotion();
@@ -48,12 +60,16 @@ function BrandGlassPlaque() {
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [showBackToHome, setShowBackToHome] = useState(false);
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setShowBackToHome(window.scrollY > 400);
+    };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -93,6 +109,13 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [open]);
 
+  const returnToHome = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
   return (
     <>
       <motion.header
@@ -109,18 +132,18 @@ export function Nav() {
           {/* Brand */}
           <a
             href="#top"
-            aria-label="Geramia Construction — back to top"
+            aria-label="Geramia Construction — back to home"
             className="group shrink-0"
           >
             <BrandGlassPlaque />
           </a>
 
-          {/* Desktop glass navigation */}
+          {/* Desktop navigation */}
           <nav
             aria-label="Primary"
             className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex 2xl:gap-1.5"
           >
-            {NAV_LINKS.map((link, index) => (
+            {NAVIGATION_LINKS.map((link, index) => (
               <motion.a
                 key={link.href}
                 href={link.href}
@@ -211,7 +234,7 @@ export function Nav() {
                     aria-label="Mobile"
                     className="max-h-[min(65vh,28rem)] overflow-y-auto p-2"
                   >
-                    {NAV_LINKS.map((link, index) => (
+                    {NAVIGATION_LINKS.map((link, index) => (
                       <motion.a
                         key={link.href}
                         href={link.href}
@@ -265,6 +288,30 @@ export function Nav() {
           </div>
         </div>
       </motion.header>
+
+      {/* Floating Back to Home button */}
+      <AnimatePresence>
+        {showBackToHome && (
+          <motion.button
+            type="button"
+            onClick={returnToHome}
+            aria-label="Back to home"
+            title="Back to home"
+            initial={
+              reduceMotion ? false : { opacity: 0, y: 16, scale: 0.9 }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.9 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            whileHover={reduceMotion ? undefined : { y: -3, scale: 1.04 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+            className="fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-lemon/70 bg-navy/90 px-4 py-3 font-mono text-[0.65rem] font-bold uppercase tracking-[0.08em] text-lemon shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-colors hover:bg-lemon hover:text-navy sm:bottom-8 sm:right-8"
+          >
+            <ArrowUp className="h-4 w-4" />
+            <span>Back to Home</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </>
   );
 }

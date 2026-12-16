@@ -116,28 +116,6 @@ export function Footer() {
             </div>
           </Reveal>
 
-          {/* Services */}
-          <Reveal>
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-                Our Services
-              </h3>
-
-              <ul className="mt-6 space-y-4">
-                {SERVICES.map((service) => (
-                  <li key={service.title}>
-                    <a
-                      href="#services"
-                      className="text-sm text-glacier/65 transition-colors hover:text-lemon"
-                    >
-                      {service.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
           {/* Contact */}
           <Reveal>
             <div>
@@ -186,6 +164,29 @@ export function Footer() {
               </div>
             </div>
           </Reveal>
+
+          {/* Services - rightmost column */}
+          <Reveal>
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+                Our Services
+              </h3>
+
+              <ul className="mt-6 space-y-4">
+                {SERVICES.map((service) => (
+                  <li key={service.title}>
+                    <a
+                      href="#services"
+                      className="text-sm text-glacier/65 transition-colors hover:text-lemon"
+                    >
+                      {service.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
         </div>
 
         {/* Brand statement */}

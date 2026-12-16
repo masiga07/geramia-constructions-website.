@@ -1,20 +1,28 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Geramia Constructions Ltd | Built on Trust, Driven by Quality</title>
+    <!-- Primary SEO -->
+    <title>Geramia Constructions Ltd | Construction Company in Kenya</title>
 
     <meta
       name="description"
-      content="Geramia Constructions Ltd is a Kenyan construction and infrastructure company specialising in residential, commercial, industrial and institutional construction, as well as professional road marking solutions. Built on Trust, Driven by Quality."
+      content="Geramia Constructions Ltd delivers residential, commercial, industrial and institutional construction, specialised storage facilities and professional road marking across Kenya."
     />
 
-    <meta name="theme-color" content="#071426" />
     <meta name="author" content="Geramia Constructions Ltd" />
+    <meta name="theme-color" content="#071426" />
+    <meta name="robots" content="index, follow" />
 
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://geramia.co.ke/" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_KE" />
     <meta property="og:site_name" content="Geramia Constructions Ltd" />
     <meta
       property="og:title"
@@ -22,11 +30,34 @@
     />
     <meta
       property="og:description"
-      content="Quality residential, commercial, industrial and institutional construction, alongside specialised road marking solutions across Kenya."
+      content="Quality residential, commercial, industrial and institutional construction, specialised storage facilities and professional road marking solutions across Kenya."
+    />
+    <meta property="og:url" content="https://geramia.co.ke/" />
+    <meta
+      property="og:image"
+      content="https://geramia.co.ke/images/geramia-hero-construction.png.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Geramia Constructions Ltd construction project"
     />
 
-    <meta name="twitter:card" content="summary" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Geramia Constructions Ltd | Built on Trust, Driven by Quality"
+    />
+    <meta
+      name="twitter:description"
+      content="Professional construction and infrastructure solutions across Kenya."
+    />
+    <meta
+      name="twitter:image"
+      content="https://geramia.co.ke/images/geramia-hero-construction.png.webp"
+    />
 
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Font connections -->
@@ -53,14 +84,20 @@
       rel="stylesheet"
     />
 
+    <!-- Local Business Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "GeneralContractor",
+        "@id": "https://geramia.co.ke/#business",
         "name": "Geramia Constructions Ltd",
-        "description": "Construction and infrastructure company specialising in residential, commercial, industrial and institutional construction, as well as road marking solutions.",
+        "url": "https://geramia.co.ke/",
+        "logo": "https://geramia.co.ke/favicon.svg",
+        "image": "https://geramia.co.ke/images/geramia-hero-construction.png.webp",
+        "description": "Geramia Constructions Ltd is a Kenyan construction and infrastructure company specialising in residential, commercial, industrial and institutional construction, specialised storage facilities and professional road marking.",
         "email": "geramiaconstruction@gmail.com",
         "telephone": "+254713812404",
+        "foundingDate": "2018",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Ebony Towers, Tom Mboya Street",
@@ -70,8 +107,27 @@
           "postalCode": "10103",
           "addressCountry": "KE"
         },
-        "areaServed": "Kenya",
-        "foundingDate": "2018"
+        "areaServed": {
+          "@type": "Country",
+          "name": "Kenya"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "18:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.tiktok.com/@geramia_01"
+        ]
       }
     </script>
   </head>
